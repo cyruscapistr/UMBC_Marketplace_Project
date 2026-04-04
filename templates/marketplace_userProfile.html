@@ -1,0 +1,136 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+
+Hello Profile in Django!!!
+
+<title>{% block title %}UMBC Marketplace{% endblock %}</title>
+
+
+{% block content %}
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">
+    <img src="{% static 'marketplace/images/umbc-logo.png' %}">
+    <span>UMBC Marketplace</span>
+  </div>
+
+  <div class="nav-links">
+    <button class="signup-btn" onclick="window.location.href='{% url 'home' %}'">Home</button>
+    <button class="login-btn" onclick="window.location.href='' ">Log Out</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+ <section class="hero">
+<div>
+  <h1>{{ user.username }}'s Dashboard</h1>
+  <p>Your hub for buying and selling campus essentials</p>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <form method="GET">
+      <input type="text" name="q" placeholder="Search your items..." value="{{ request.GET.q }}">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- CATEGORY FILTER -->
+<div class="categories">
+
+  <button class="cat-btn" onclick="window.location.href='?category=books'">Books</button>
+  <button class="cat-btn" onclick="window.location.href='?category=electronics'">Electronics</button>
+  <button class="cat-btn" onclick="window.location.href='?category=equipment'">Equipment</button>
+  <button class="cat-btn" onclick="window.location.href=''">All</button>
+
+</div>
+
+<!-- ADD ITEM -->
+<div class="categories">
+
+  <button class="item-btn" onclick="window.location.href=''">
+    + Add New Item
+  </button>
+</div>
+
+
+{% load static %}
+<!-- ITEMS -->
+ 
+<div class="items-container">
+
+  {% for item in items %}
+  <div class="item-card">
+    <img src="{{ item.image.url }}" alt="{{  item.title }}">
+
+    <h3>{{ item.title }}</h3>
+    <p>{{ item.category }}</p>
+    <p>${{ item.price }}</p>
+
+  <div class="item-actions">
+      <button class="edit-btn" onclick="window.location.href=''">Edit</button>
+      <button class="delete-btn" onclick="window.location.href=''">Delete</button>
+    </div>
+  </div>
+  {% empty %}
+    <p style="text-align:center;">No items posted yet.</p>
+  {% endfor %}
+
+</div>
+
+
+
+<!-- ITEMS TEST-->
+
+<div class="items-container">
+
+  <!-- Item 1 -->
+  <div class="item-card">
+    <img src="{% static 'marketplace/images/books.jpg' %}" alt="Book">
+
+    <h3>Data Structures Book</h3>
+    <p>Books</p>
+    <p>$25</p>
+
+    <div class="item-actions">
+      <button class="edit-btn">Edit</button>
+      <button class="delete-btn">Delete</button>
+    </div>
+  </div>
+
+  <!-- Item 2 -->
+  <div class="item-card">
+    <img src="{% static 'marketplace/images/electronics.jpg' %}" alt="Laptop">
+
+    <h3>Dell Laptop</h3>
+    <p>Electronics</p>
+    <p>$450</p>
+
+    <div class="item-actions">
+      <button class="edit-btn">Edit</button>
+      <button class="delete-btn">Delete</button>
+    </div>
+  </div>
+
+  <!-- Item 3 -->
+  <div class="item-card">
+    <img src="{% static 'marketplace/images/equipment.jpg' %}" alt="Calculator">
+
+    <h3>Scientific Calculator</h3>
+    <p>Equipment</p>
+    <p>$30</p>
+
+    <div class="item-actions">
+      <button class="edit-btn">Edit</button>
+      <button class="delete-btn">Delete</button>
+    </div>
+  </div>
+
+</div>
+
+
+{% endblock %}

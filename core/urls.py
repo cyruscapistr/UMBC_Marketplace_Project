@@ -15,8 +15,24 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, include
+from django.contrib.auth import views as auth_views
+
+from .views import HomeView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+     # ... other url patterns
+
+    path('', HomeView.as_view(), name="home"),
+
+    path('signup/',include( 'marketplace_signup.urls', namespace="marketplace_signup")),
+
+    
+    path('login/',include( 'marketplace_login.urls', namespace="marketplace_login")),
+
+    
+    path('profile/',include( 'marketplace_userProfile.urls', namespace="marketplace_profile")),
+   
 ]

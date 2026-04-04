@@ -10,7 +10,17 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+
 from pathlib import Path
+import os    
+
+# pyright: reportMissingImports=false
+import environ
+
+env = environ.Env()
+environ.Env.read_env()
+
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -19,16 +29,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
+# This three variables are important to used at end of the project, It is important protect the SECRET_KEY, and change the DEBUG
+# to False, The HOSTS ['*'] means Everything. For now we are not using this. 
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-(ma@#bc2lo4z#+t(yw&t1j#nfibd0@ohw!-8o*7@8zve-_e@^w'
+SECRET_KEY = os.environ.get('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
-# Application definition
+# Django Default Application Definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -37,6 +50,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+# My Application Definition
+
+    'core',
+    'marketplace_signup',
+    'marketplace_login',
+    'marketplace_userProfile',
+    
+    
 ]
 
 MIDDLEWARE = [
@@ -51,10 +73,12 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'core.urls'
 
+# TEMPLATES is to make the application looks better. 
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -67,11 +91,16 @@ TEMPLATES = [
     },
 ]
 
+# This is the wrapper that make the images and application to undestand with the server in general. 
+# We dont have to do anything with this. It is importanat to undestand this to run at the end. 
+
 WSGI_APPLICATION = 'core.wsgi.application'
 
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
+#
+# This section is where we are going to create the database. Django works with SQLite3. 
 
 DATABASES = {
     'default': {
@@ -83,6 +112,7 @@ DATABASES = {
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
+# This section is to validate the passwords. We are not doing anything with this. 
 
 AUTH_PASSWORD_VALIDATORS = [
     {
@@ -102,6 +132,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
+# This section is to make Django to work with different languages. 
 
 LANGUAGE_CODE = 'en-us'
 
@@ -114,8 +145,10 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
+# This section is to work the the image for the webpage. 
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = (os.path.join(BASE_DIR, 'static'), )
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
