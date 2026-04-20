@@ -1,0 +1,9 @@
+ path('signup/',include('marketplace_signUp.urls', name = 'marketplace_signUp'))
+
+'marketplace_signUp',
+
+<a href="{% url 'marketplace_signup:signup' %}"> Sign Up Here...</a>
+
+ django-admin startproject core . 
+python manage.py runserver 
+ python manage.py startapp marketPlace_Login

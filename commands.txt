@@ -1,0 +1,25 @@
+Command to use in Django and Python:
+1. django-admin startproject core .  - This command is to create the first new application named core which contains all the information of the project. 
+2. python manage.py runserver -This command runs django in the server. 
+3. python manage.py startapp marketplace_login - Create a new app or link page . 
+4. python manage.py makemigrations - to migrate what is necessary for our custom form creation.
+5. python manage.py migrate - to migrate what is necessary for our custom form creation.
+6. Add a superuser: python manage.py createsuperuser
+7. Delete Superuser from Django:
+from django.contrib.auth.models import User
+# Replace 'your_username' with the actual username
+User.objects.get(username='your_username', is_superuser=True).delete()
+
+
+
+
+
+Variable		Value
+csrfmiddlewaretoken	'KUbm9x4HGw975oRHA2LedAhZqK7z3TYDmvYCvNy79y6E6ca9T2SnaPrk7HFB6D7u'
+username		'GroupSapphire'
+password		'Sapphire123'
+next	
+'/admin/'
+
+
+
