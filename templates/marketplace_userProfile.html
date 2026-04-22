@@ -1,27 +1,15 @@
 
 {% extends "base.html" %}
 {% load static %}
-
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
 Hello Profile in Django!!!
 
-<title>{% block title %}UMBC Marketplace{% endblock %}</title>
+<title>{% block title %}Profile | UMBC Marketplace{% endblock %}</title>
+<span>{% block span %}Profile | UMBC Marketplace{% endblock %}</span>
 
 
 {% block content %}
-
-<!-- NAVBAR -->
-<div class="navbar">
-  <div class="logo">
-    <img src="{% static 'marketplace/images/umbc-logo.png' %}">
-    <span>UMBC Marketplace</span>
-  </div>
-
-  <div class="nav-links">
-    <button class="signup-btn" onclick="window.location.href='{% url 'home' %}'">Home</button>
-    <button class="login-btn" onclick="window.location.href='' ">Log Out</button>
-  </div>
-</div>
 
 <!-- HEADER -->
  <section class="hero">
@@ -37,7 +25,6 @@ Hello Profile in Django!!!
     </form>
   </div>
 </div>
-</section>
 
 <!-- CATEGORY FILTER -->
 <div class="categories">
@@ -48,13 +35,11 @@ Hello Profile in Django!!!
   <button class="cat-btn" onclick="window.location.href=''">All</button>
 
 </div>
+</section>
 
 <!-- ADD ITEM -->
 <div class="categories">
-
-  <button class="item-btn" onclick="window.location.href=''">
-    + Add New Item
-  </button>
+  <button class="item-btn" onclick="window.location.href='{% url 'marketplace_additem:additem' %}'">+ Add New Item</button>
 </div>
 
 
@@ -65,17 +50,29 @@ Hello Profile in Django!!!
 
   {% for item in items %}
   <div class="item-card">
-    <img src="{{ item.image.url }}" alt="{{  item.title }}">
+
+    {% if item.image %}
+      <img src="{{ item.image.url }}" alt="{{ item.title }}">
+    {% else %}
+      <img src="{% static 'images/default.png' %}" alt="No Image">
+    {% endif %}
 
     <h3>{{ item.title }}</h3>
-    <p>{{ item.category }}</p>
+    <p>{{ item.get_category_display }}</p>
     <p>${{ item.price }}</p>
 
-  <div class="item-actions">
-      <button class="edit-btn" onclick="window.location.href=''">Edit</button>
-      <button class="delete-btn" onclick="window.location.href=''">Delete</button>
+    <!-- Optional: show book info -->
+    {% if item.category == "BOOKS" and item.book %}
+      <p><strong>Author:</strong> {{ item.book.author }}</p>
+    {% endif %}
+
+    <div class="item-actions">
+      <button class="edit-btn">Edit</button>
+      <button class="delete-btn">Delete</button>
     </div>
+
   </div>
+
   {% empty %}
     <p style="text-align:center;">No items posted yet.</p>
   {% endfor %}
@@ -84,53 +81,151 @@ Hello Profile in Django!!!
 
 
 
-<!-- ITEMS TEST-->
 
-<div class="items-container">
+ 
 
-  <!-- Item 1 -->
-  <div class="item-card">
-    <img src="{% static 'marketplace/images/books.jpg' %}" alt="Book">
+<!-- MESSAGES SECTION -->
 
-    <h3>Data Structures Book</h3>
-    <p>Books</p>
-    <p>$25</p>
+<div class="messages-wrapper">
+ <!-- SIDE MENU -->
+ <div class="messages-sidebar">
 
-    <div class="item-actions">
-      <button class="edit-btn">Edit</button>
-      <button class="delete-btn">Delete</button>
-    </div>
+  <div class="sidebar-header">
+   <h2>📬 Mailbox Panel</h2>
   </div>
 
-  <!-- Item 2 -->
-  <div class="item-card">
-    <img src="{% static 'marketplace/images/electronics.jpg' %}" alt="Laptop">
+  <hr class="sidebar-line">
 
-    <h3>Dell Laptop</h3>
-    <p>Electronics</p>
-    <p>$450</p>
-
-    <div class="item-actions">
-      <button class="edit-btn">Edit</button>
-      <button class="delete-btn">Delete</button>
+    <div class="sidebar-nav">
+      <button class="msg-tab active" onclick="showMessages('inbox', this)">📥 Inbox</button>
+      <button class="msg-tab" onclick="showMessages('sent', this)">📤 Sent</button>
     </div>
-  </div>
+ </div>
 
-  <!-- Item 3 -->
-  <div class="item-card">
-    <img src="{% static 'marketplace/images/equipment.jpg' %}" alt="Calculator">
+<div class="messages-section">
 
-    <h3>Scientific Calculator</h3>
-    <p>Equipment</p>
-    <p>$30</p>
+  <h2 id="message-title" class="messages-sectioncenter">📩 Messages from Buyers</h2>
 
-    <div class="item-actions">
-      <button class="edit-btn">Edit</button>
-      <button class="delete-btn">Delete</button>
+  <hr class="sidebar-line">
+
+  <div id="inbox-box">
+    <div class="message-list">
+      {% for message in inbox_messages %}
+      <div class="message-item">
+
+        <div class="message-header">
+          <h4>{{ message.item.title }}</h4>
+          <span class="message-date">{{ message.created_at }}</span>
+        </div>
+
+        <p class="sender">
+          <strong>From:</strong> {{ message.sender.username }}
+        </p>
+
+        <p class="message-preview">
+          {{ message.content|truncatechars:100 }}
+        </p>
+
+        <button class="read-btn" onclick="toggleMessage({{ message.id }})">
+          Read More
+        </button>
+
+        <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
+          <p>{{ message.content }}</p>
+        </div>
+
+      </div>
+      {% empty %}
+        <p style="text-align:center;">No messages yet.</p>
+      {% endfor %}
+    </div> 
+  </div>  
+
+  <div id="sent-box" style="display:none;">
+
+    <div class="message-list">
+      {% for message in sent_messages %}
+      <div class="message-item">
+
+        <div class="message-header">
+          <h4>{{ message.item.title }}</h4>
+          <span class="message-date">{{ message.created_at }}</span>
+        </div>
+
+        <p><strong>To:</strong> {{ message.receiver.username }}</p>
+
+        <p class="message-preview">
+          {{ message.content|truncatechars:100 }}
+        </p>
+
+     <button class="read-btn" onclick="toggleMessage('{{ message.id }}')">
+       Read More
+     </button>
+
+      <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
+        <p>{{ message.content }}</p>
+      </div>
+
+      </div>
+      {% empty %}
+        <p style="text-align:center;">No sent messages yet.</p>
+      {% endfor %}
     </div>
   </div>
 
 </div>
+</div>
 
+<script>
+  function showMessages(type, el) 
+  {
+    const inboxBox = document.getElementById("inbox-box");
+    const sentBox = document.getElementById("sent-box");
+    const title = document.getElementById("message-title");
+
+ 
+   if (!inboxBox || !sentBox || !title) {
+      console.error("Missing inbox-box, sent-box, or title");
+      return;
+    }
+
+  
+    if (type === "inbox") {
+     inboxBox.style.display = "block";
+     sentBox.style.display = "none";
+     title.innerText = "📩 Messages from Buyers";
+    }
+
+   if (type === "sent") {
+      inboxBox.style.display = "none";
+      sentBox.style.display = "block";
+      title.innerText = "📤 Sent Messages";
+    }
+
+  
+    document.querySelectorAll(".msg-tab").forEach(btn => {
+      btn.classList.remove("active");
+   });
+
+   if (el) {
+      el.classList.add("active");
+    }
+  }
+
+ function toggleMessage(id) {
+  const allMessages = document.querySelectorAll(".full-message");
+
+  allMessages.forEach(msg => {
+    msg.style.display = "none";
+  });
+
+  const current = document.getElementById("full-message-" + id);
+
+  if (current) {
+    current.style.display = "block";
+  }
+}
+
+ </script>
 
 {% endblock %}

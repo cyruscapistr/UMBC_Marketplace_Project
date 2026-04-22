@@ -6,20 +6,21 @@ Command to use in Django and Python:
 5. python manage.py migrate - to migrate what is necessary for our custom form creation.
 6. Add a superuser: python manage.py createsuperuser
 7. Delete Superuser from Django:
-from django.contrib.auth.models import User
+	- python manage.py shell
+	- from django.contrib.auth.models import User
+	- User.objects.get(username='your_username', is_superuser=True).delete()
 # Replace 'your_username' with the actual username
 User.objects.get(username='your_username', is_superuser=True).delete()
-
-
-
 
 
 Variable		Value
 csrfmiddlewaretoken	'KUbm9x4HGw975oRHA2LedAhZqK7z3TYDmvYCvNy79y6E6ca9T2SnaPrk7HFB6D7u'
 username		'GroupSapphire'
 password		'Sapphire123'
+email:                  'groupsapphire@umbc.edu'
 next	
 '/admin/'
+
 
 
 

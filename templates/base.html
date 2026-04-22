@@ -1,31 +1,67 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}UMBC Marketplace{% endblock %}</title>
+  <title>{% block title %}{% endblock %}</title>
 
-  <link rel="stylesheet" type="text/css" href="{% static 'css/styles.css' %}">
-
-  <style>
-    /* Keeping styles inline for simplicity (can move to CSS file) */
-  </style>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 
 <body>
 
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="logo">
+    <img src="{% static 'images/logo.png' %}" alt="UMBC Logo">  <!-- FIX THIS PATH -->
+    <span>{% block span %}{% endblock %}</span>
+  </div>
 
+  <div class="nav-links">
+
+  {% if request.resolver_match.url_name != 'home' %}
+    <button class="signup-btn" onclick="window.location.href='{% url 'home' %}'">
+      Home
+    </button>
+  {% endif %}
+
+  {% if user.is_authenticated %}
+
+    
+    {% if request.resolver_match.url_name != 'profile' %}
+      <button class="signup-btn"
+        onclick="window.location.href='{% url 'marketplace_userProfile:profile' %}'">Profile</button>
+    {% endif %}
+
+    <form method="POST" action="{% url 'marketplace_login:logout' %}" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit" class="login-btn">Log Out</button>
+    </form>
+
+    <button class="cart-btn">Cart</button>
+
+  {% else %}
+
+    <button class="login-btn"
+      onclick="window.location.href='{% url 'marketplace_login:login' %}'">Log In</button>
+
+    <button class="signup-btn"
+      onclick="window.location.href='{% url 'marketplace_signup:signup' %}'">Sign Up</button>
+
+  {% endif %}
+
+  </div>
+</div>
+
+<!-- PAGE CONTENT -->
 {% block content %}
-
 {% endblock %}
-
 
 <footer>
   <p>© Group Sapphire 2026 UMBC Student Marketplace</p>
 </footer>
-
 
 </body>
 </html>

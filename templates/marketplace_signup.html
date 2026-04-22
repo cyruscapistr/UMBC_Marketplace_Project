@@ -1,89 +1,56 @@
 {% extends "base.html" %}
 {% load static %}
 
-Finally in Here...
-
-<title>{% block title %}Sign Up | UMBC Marketplace{% endblock %}</title>
-
+{% block title %}Sign Up | UMBC Marketplace{% endblock %}
 
 {% block content %}
-
-<!-- NAVBAR -->
-<div class="navbar">
-  <div class="logo">
-    <img src="{% static 'marketplace/images/umbc-logo.png' %}" alt="UMBC Logo">
-    <span><h2>Sign Up | UMBC Marketplace</h2></span>
-  </div>
-
-  <div>
-    <a href="" style="color:white; text-decoration:none;">Login</a>
-  </div>
-</div>
-
-<!-- SIGNUP FORM -->
 
 <section class="hero">
 
 <div class="form-container">
   <div class="form-box">
+
     <h2>Create Account</h2>
 
+    <form method="POST">
+      {% csrf_token %}
 
-<form method="POST">
-  {% csrf_token %}
+      {% if form.non_field_errors %}
+        <div class="error-message">
+            {{ form.non_field_errors }}
+        </div>
+      {% endif %}
 
-  <div class="form-group">
-    <input type="text" name="username" placeholder="Username" required>
-  </div>
+      {% for field in form %}
+        <div class="form-group">
 
-  <div class="form-group">
-    <input type="text" name="first_name" placeholder="First Name" required>
-  </div>
+          <!-- {{ field.label_tag }} --> <!-- THIS WAS REMOVED FOR NO LABEL ON THE FORM -->
+            
+          {{ field }}  
 
-  <div class="form-group">
-    <input type="text" name="last_name" placeholder="Last Name" required>
-  </div>
+          <div class="error-message">
+            {{ field.errors }}
+          </div>
 
-  <div class="form-group">
-    <input type="email" name="email" placeholder="UMBC Email" required>
-  </div>
+        </div>
+      {% endfor %}
 
-  <div class="form-group">
-    <select name="academic_dept" required>
-      <option value="">Select Department</option>
-      <option value="CS">Computer Science</option>
-      <option value="IS">Information Systems</option>
-      <option value="ENG">Engineering</option>
-      <option value="BUS">Business</option>
-      <option value="BIO">Biology</option>
-      <option value="OTHER">Other</option>
-    </select>
-  </div>
+      <button type="submit" class="formsubmit-btn">
+        Sign Up
+      </button>
 
-  <div class="form-group">
-    <input type="password" name="password1" placeholder="Password" required>
-  </div>
+    </form>
 
-  <div class="form-group">
-    <input type="password" name="password2" placeholder="Confirm Password" required>
-  </div>
+    <div class="signform-link">
+      <p>
+        Already have an account?
+        <a href="{% url 'marketplace_login:login' %}">Log In</a>
+      </p>
+    </div>
 
-  <div>
-    <h1><button type="submit" class="formsubmit-btn">Sign Up</button></h1>
-  </div>
-
-<br></br>
-
-  <div class="signform-link"><p>
-      Already have an account?
-      <a href="{% url 'marketplace_login:login' %}">Log In</a>
-  </p>
-  </div>
-
-</form>
-</section>
- 
   </div>
 </div>
+
+</section>
 
 {% endblock %}

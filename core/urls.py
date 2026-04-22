@@ -34,5 +34,8 @@ urlpatterns = [
 
     
     path('profile/',include( 'marketplace_userProfile.urls', namespace="marketplace_profile")),
+
+
+    path('additem/', include('marketplace_additem.urls')),
    
 ]

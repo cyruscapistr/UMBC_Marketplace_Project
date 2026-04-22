@@ -7,32 +7,11 @@ Hello Django!
 <a href="{% url 'marketplace_signup:signup' %}">Sign Up Here...</a>
 
 
-<title>{% block title %}UMBC Marketplace{% endblock %}</title>
+<title>{% block title %}Home | UMBC Marketplace{% endblock %}</title>
+ <span>{% block span %}Home | UMBC Marketplace{% endblock %}</span>
 
 
 {% block content %}
-
-    <!-- NAVBAR -->
-<div class="navbar">
-  <div class="logo">
-    <img src="{% static '' %}" alt="UMBC Logo"> 
-    <span>UMBC Marketplace</span>
-  </div>
-
-  <div class="nav-links">
-   
-    {% if user.is_authenticated %}
-      <button class="login-btn" onclick="window.location.href='' ">Log Out</button>
-    {% else %}
-      <button class="signup-btn"  onclick="window.location.href='{% url 'marketplace_signup:signup' %}'">Sign Up</button>
-     
-      <button class="login-btn" onclick="window.location.href='{% url 'marketplace_login:login' %}' ">Log In</button>
-    {% endif %}
- 
-    <button class="cart-btn" onclick="window.location.href='' ">Cart</button>
-
-  </div>
-</div>
 
 <!-- HERO -->
 <section class="hero">

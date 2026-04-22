@@ -1,14 +1,32 @@
 from django.shortcuts import render, redirect
 from django.views.generic import View
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth import authenticate, login, logout  
+from django.contrib import messages   
+from django.contrib.auth.decorators import login_required                
 
-# Create your views here.
 class MarketLoginView(View):
+
     def get(self, request, *args, **kwargs):
-        form = UserCreationForm()   
-        context = {
+        return render(request, 'marketplace_login.html')
 
-             'form': form           
+    def post(self, request, *args, **kwargs):
+        username = request.POST.get("username")
+        password = request.POST.get("password")
 
-        }
-        return render(request, 'marketplace_login.html', context)
+        user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('marketplace_userProfile:profile')
+        else:
+            messages.error(request, "Invalid username or password")
+
+        return render(request, 'marketplace_login.html')
+    
+@login_required
+def profile_view(request):
+    return render(request, 'profile.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect('marketplace_login:login')

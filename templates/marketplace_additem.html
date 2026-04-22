@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+{% load static %}
+
+<title>{% block title %}Add Item | UMBC Marketplace{% endblock %}</title>
+<span>{% block span %}Add Item | UMBC Marketplace {% endblock %}</span>
+
+
+{% block content %}
+
+<section class="hero">
+
+<div class="form-container">
+  <div class="form-box">
+  <h2>🏷️ Sell an Item</h2>
+  <div class="title-divider"></div>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <!-- ITEM FIELDS -->
+  <h3 class="section-title">🛍️ Item Details</h3>
+  <div class="sub-divider"></div>
+
+  <div class="form-group">
+    {{ form.category }}
+    {% if form.category.errors %}
+      <div class="error-message">
+        {% for error in form.category.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    {{ form.title }}
+    {% if form.title.errors %}
+      <div class="error-message">
+        {% for error in form.title.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    {{ form.description }}
+    {% if form.description.errors %}
+      <div class="error-message">
+        {% for error in form.description.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    {{ form.price }}
+    {% if form.price.errors %}
+      <div class="error-message">
+        {% for error in form.price.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="form-group">
+    {{ form.condition }}
+    {% if form.condition.errors %}
+      <div class="error-message">
+        {% for error in form.condition.errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+
+  <!-- BOOK SECTION -->
+  <div id="book-section" style="display:none; margin-top:20px;">
+
+    <h3 style="text-align:center;">📚 Book Details</h3>
+    <div class="sub-divider"></div>
+
+    <div class="form-group">
+      {{ form.author }}
+      {% if form.author.errors %}
+        <div class="error-message">
+          {% for error in form.author.errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      {{ form.isbn }}
+      {% if form.isbn.errors %}
+        <div class="error-message">
+          {% for error in form.isbn.errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      {{ form.course }}
+      {% if form.course.errors %}
+        <div class="error-message">
+          {% for error in form.course.errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      {{ form.edition }}
+      {% if form.edition.errors %}
+        <div class="error-message">
+          {% for error in form.edition.errors %}
+            <p>{{ error }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <!-- SUBMIT -->
+  <button type="submit" class="formsubmit-btn">
+    Post Item
+  </button>
+</form>
+
+  </div>
+</div>
+
+</section>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function toggleBookFields() {
+  const select = document.getElementById("id_category");
+  const bookSection = document.getElementById("book-section");
+
+  if (!select || !bookSection) return;
+
+  if (select.value === "BOOKS") {
+    bookSection.style.display = "block";
+  } else {
+    bookSection.style.display = "none";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const select = document.getElementById("id_category");
+
+  if (select) {
+    select.addEventListener("change", toggleBookFields);
+    toggleBookFields(); // run on load
+  }
+});
+</script>
+
+{% endblock %}
