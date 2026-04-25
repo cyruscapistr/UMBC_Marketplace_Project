@@ -37,5 +37,8 @@ urlpatterns = [
 
 
     path('additem/', include('marketplace_additem.urls')),
+
+    path('items/', include('marketplace_booksdirectory.urls', namespace="marketplace_booksdirectory")),
+    
    
 ]

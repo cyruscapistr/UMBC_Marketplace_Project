@@ -1,0 +1,79 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+Hello Django!
+
+<a href="{% url 'marketplace_signup:signup' %}">Sign Up Here...</a>
+
+
+<title>{% block title %}Home | UMBC Marketplace{% endblock %}</title>
+ <span>{% block span %}Home | UMBC Marketplace{% endblock %}</span>
+
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero itemDirectory">
+  <div class="search-box">
+    <!--Will Get the items from item-directory-->
+    <form method="GET" action="{% url 'marketplace_booksdirectory:itemsearch' %}">
+      <input type="text" name="q" placeholder="Search books, electronics, equipment..." value="{{ request.GET.q }}">
+      <!--Page loads, no category selected == Books is selected. When a category is selected it REMAINS selected after search-->
+      <select name="category">
+        <option value="" {% if not request.GET.category %}selected{% endif %}>Everything</option>
+        <option value="BOOKS" {% if request.GET.category == "BOOKS" %}selected{% endif %}>Books</option>
+        <option value="ELECTRONICS" {% if request.GET.category == "ELECTRONICS" %}selected{% endif %}>Electronics</option>
+        <option value="EQUIPMENT"{% if request.GET.category == "EQUIPMENT" %}selected{% endif %}>Academic Equipment</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="directory-box">
+
+  {% for item in items %}
+    <div class="item-row">
+
+      <section class="item-image">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.title }}">
+        {% else %}
+          <img src="/media/items/missingBookImage.png" alt="Missing image">
+        {% endif %}
+      </section>
+
+      <section class="item-description">
+        <h4>{{ item.title }}</h4>
+        <p>{{ item.description }}</p>
+      </section>
+
+      <section class="item-category">
+        {{ item.get_category_display }}
+      </section>
+
+      <section class="item-price">
+        ${{ item.price }}
+      </section>
+
+      <section class="item-condition">
+          <div class="condition-text">
+            {{ item.get_condition_display }}
+          </div>
+
+          <button class="buy-button">
+            BUY
+          </button>
+      </section>
+
+    </div>
+  {% empty %}
+    <p>No items found.</p>
+  {% endfor %}
+
+</section>
+
+{% endblock %}
+
+

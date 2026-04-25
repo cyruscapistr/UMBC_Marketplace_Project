@@ -26,7 +26,7 @@ class Item(models.Model):
     condition = models.CharField(max_length=50, choices=ITEM_CONDITION)
     category = models.CharField(max_length=50, choices=CATEGORY_CHOICES)
 
-    image = models.ImageField(upload_to='items/', blank=True, null=True)
+    image = models.ImageField(default= 'missingBookImage.png', upload_to='items/', blank=True, null=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
 

@@ -19,7 +19,7 @@ Hello Django!
   <p>Your hub for buying and selling campus essentials</p>
 
   <div class="search-box">
-    <form method="GET" action="{% url 'home' %}">
+    <form method="GET" action="{% url 'marketplace_booksdirectory:itemsearch' %}">
       <input type="text" name="q" placeholder="Search books, electronics, equipment..." value="{{ request.GET.q }}">
       <button type="submit">Search</button>
     </form>
@@ -28,25 +28,30 @@ Hello Django!
 
 <!-- CATEGORIES -->
 <section class="categories">
-
-  <div class="card" onclick="window.location.href='' ">
+  <!--Find URL group with namespace = 'marketplace_booksdirectory', with path name = itemsearch-->>
+  <div class="card" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=BOOKS' ">
     <img src="{% static 'images/books_img.png' %}" alt="Books">
     <h3>Books</h3>
     <span class="cta">Browse</span>
   </div>
 
-  <div class="card" onclick="window.location.href='' ">
+  <div class="card" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=ELECTRONICS' ">
     <img src="{% static 'images/electronics_img.png' %}" alt="Electronics">
     <h3>Electronics</h3>
     <span class="cta">Browse</span>
   </div>
 
-  <div class="card" onclick="window.location.href='' ">
+  <div class="card" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=EQUIPMENT' ">
     <img src="{% static 'images/equipment_img.png' %}" alt="Equipment">
     <h3>Academic Equipment</h3>
     <span class="cta">Browse</span>
   </div>
 
+  <div class="card" onclick="window.location.href='{% url 'marketplace_additem:additem' %}'">
+      <img src="{% static 'images/bookstore.png' %}" alt="SellItem">
+      <h3>Sell Item</h3>
+      <span class="cta">Selling</span>
+  </div>
 </section>
 
 {% endblock %}
