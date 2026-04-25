@@ -1,0 +1,1 @@
+web: gunicorn UMBC_Project.wsgi:application
