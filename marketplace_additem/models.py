@@ -15,6 +15,9 @@ CATEGORY_CHOICES = [
 ]
 
 
+# -------------------------
+# DEFAULT DATABASE
+# -------------------------
 class Item(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
 
@@ -45,9 +48,11 @@ class Book(models.Model):
         return f"{self.item.title} (Book)"
 
 
-# SECOND DATABASE MODEL
+# -------------------------
+# INDEX DATABASE
+# -------------------------
 class ImageIndex(models.Model):
-    item_id = models.IntegerField(db_index=True)
+    item_id = models.PositiveIntegerField(db_index=True, unique=True)
     image_path = models.CharField(max_length=255, blank=True, null=True)
     search_text = models.TextField()
 
@@ -57,6 +62,7 @@ class ImageIndex(models.Model):
         return f"Index for Item {self.item_id}"
 
     class Meta:
+        db_table = "marketplace_additem_imageindex"
         indexes = [
-            models.Index(fields=['item_id']),
+            models.Index(fields=["item_id"]),
         ]
