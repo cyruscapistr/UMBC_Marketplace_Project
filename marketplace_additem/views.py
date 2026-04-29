@@ -5,7 +5,7 @@ from django.db.models import Q
 from marketplace_additem.models import Item, ImageIndex
 
 
-class MarketSearchView(View):
+class MarketAddItemView(View):
 
     def get(self, request):
 
