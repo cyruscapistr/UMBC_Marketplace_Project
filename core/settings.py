@@ -151,7 +151,7 @@ DATABASES = {
     }
 }
 
-DATABASE_ROUTERS = ["core.db_router.SearchRouter"]
+DATABASE_ROUTERS = [ "core.db_router.IndexDBRouter" ]
 
 
 # Password validation
