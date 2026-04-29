@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+
+<title>{% block title %}Search Items | UMBC Marketplace{% endblock %}</title>
+<span>{% block span %}Search Items | UMBC Marketplace{% endblock %}</span>
+
+
+{% block content %}
+
+<section class="hero">
+  <h1>Search Marketplace</h1>
+  <p>Find books, electronics, and equipment</p>
+
+  <div class="search-box">
+  <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
+
+  <!-- KEYWORD SEARCH -->
+  <input type="text"
+         name="q"
+         placeholder="Search by keyword..."
+         value="{{ query }}">
+
+  <button type="submit">Search</button>
+  </form>
+
+
+  <div class="search-divider"></div>
+
+  <!-- CATEGORY TITLE -->
+  <h3 class="search-category-title">Search by Category</h3>
+
+
+  <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
+  <!-- CATEGORY FILTER -->
+  <select name="category" onchange="this.form.submit()">
+    <option value="">All Items</option>
+
+    <option value="BOOKS" {% if selected_category == "BOOKS" %}selected{% endif %}>
+      Books
+    </option>
+
+    <option value="ELECTRONICS" {% if selected_category == "ELECTRONICS" %}selected{% endif %}>
+      Electronics
+    </option>
+
+    <option value="EQUIPMENT" {% if selected_category == "EQUIPMENT" %}selected{% endif %}>
+      Equipment
+    </option>
+  </select>
+
+  </form>
+  </div>
+
+</section>
+
+{% if not request.user.is_authenticated %}
+  <p style="text-align:center; color:#b31942; font-weight:bold;">
+    Login to view full item details and interact.
+  </p>
+{% endif %}
+
+<!-- RESULTS -->
+<section class="items-container {% if not request.user.is_authenticated %}guest-view{% endif %}">
+
+{% for item in items %}
+  <div class="item-card">
+
+    <div class="item-image">
+      {% if item.image %}
+        <img src="{{ item.image.url }}">
+      {% endif %}
+    </div>
+
+    <div class="item-title">{{ item.title }}</div>
+    <div class="item-category">{{ item.category }}</div>
+
+    <div class="item-description">
+      {{ item.description|truncatewords:15 }}
+    </div>
+
+    <div class="item-price">${{ item.price }}</div>
+
+  </div>
+{% empty %}
+  <p style="text-align:center;">No items found.</p>
+{% endfor %}
+
+</section>
+
+{% endblock %}
