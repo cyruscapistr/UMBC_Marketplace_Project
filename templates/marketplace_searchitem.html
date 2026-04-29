@@ -16,36 +16,42 @@
 
   <div class="search-box">
 
-    <!-- KEYWORD + CATEGORY COMBINED FORM -->
-    <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
+  <!-- KEYWORD SEARCH -->
+  <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
 
-      <input type="text"
-             name="q"
-             placeholder="Search books, electronics, equipment..."
-             value="{{ query }}">
+    <input type="text" name="q" placeholder="Search by keyword..." value="{{ query }}">
+    <button type="submit">Search</button>
 
-      <select name="category">
-        <option value="">All Items</option>
+  </form>
 
-        <option value="BOOKS" {% if selected_category == "BOOKS" %}selected{% endif %}>
-          Books
-        </option>
 
-        <option value="ELECTRONICS" {% if selected_category == "ELECTRONICS" %}selected{% endif %}>
-          Electronics
-        </option>
+  <div class="search-divider"></div>
 
-        <option value="EQUIPMENT" {% if selected_category == "EQUIPMENT" %}selected{% endif %}>
-          Equipment
-        </option>
+  <!-- CATEGORY TITLE -->
+  <h3 class="search-category-title">Search by Category</h3>
 
-      </select>
 
-      <button type="submit">Search</button>
+  <form method="GET" action="{% url 'marketplace_searchitem:search' %}" class="search-form">
+  <!-- CATEGORY FILTER -->
+  <select name="category" onchange="this.form.submit()" class="search-select">
+    <option value="">All Items</option>
 
-    </form>
+    <option value="BOOKS" {% if selected_category == "BOOKS" %}selected{% endif %}>
+      Books
+    </option>
 
+    <option value="ELECTRONICS" {% if selected_category == "ELECTRONICS" %}selected{% endif %}>
+      Electronics
+    </option>
+
+    <option value="EQUIPMENT" {% if selected_category == "EQUIPMENT" %}selected{% endif %}>
+      Equipment
+    </option>
+  </select>
+
+  </form>
   </div>
+
 </section>
 
 {% if not request.user.is_authenticated %}

@@ -19,9 +19,15 @@ Hello Django!
   <p>Your hub for buying and selling campus essentials</p>
 
   <div class="search-box">
-    <form method="GET" action="{% url 'home' %}">
-      <input type="text" name="q" placeholder="Search books, electronics, equipment..." value="{{ request.GET.q }}">
+    <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
+
+      <input type="text"
+             name="q"
+             placeholder="Search books, electronics, equipment..."
+             value="{{ request.GET.q }}">
+
       <button type="submit">Search</button>
+
     </form>
   </div>
 </section>
@@ -29,19 +35,19 @@ Hello Django!
 <!-- CATEGORIES -->
 <section class="categories">
 
-  <div class="card" onclick="window.location.href='' ">
+  <div class="card" onclick="window.location.href='{% url 'marketplace_searchitem:search' %}?category=BOOKS'">
     <img src="{% static 'images/books_img.png' %}" alt="Books">
     <h3>Books</h3>
     <span class="cta">Browse</span>
   </div>
 
-  <div class="card" onclick="window.location.href='' ">
+  <div class="card" onclick="window.location.href='{% url 'marketplace_searchitem:search' %}?category=ELECTRONICS'">
     <img src="{% static 'images/electronics_img.png' %}" alt="Electronics">
     <h3>Electronics</h3>
     <span class="cta">Browse</span>
   </div>
 
-  <div class="card" onclick="window.location.href='' ">
+  <div class="card" onclick="window.location.href='{% url 'marketplace_searchitem:search' %}?category=EQUIPMENT'">
     <img src="{% static 'images/equipment_img.png' %}" alt="Equipment">
     <h3>Academic Equipment</h3>
     <span class="cta">Browse</span>
