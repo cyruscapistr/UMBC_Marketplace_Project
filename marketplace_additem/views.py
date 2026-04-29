@@ -1,21 +1,61 @@
-from django.shortcuts import render, redirect
-from django.views.generic import View
-from .forms import CustomItemCreationForm
+from django.views import View
+from django.shortcuts import render
+from django.db.models import Q
 
-class MarketAddItemView(View):
+from marketplace_additem.models import Item, ImageIndex
 
-    def get(self, request, *args, **kwargs):
-        form = CustomItemCreationForm()
-        return render(request, 'marketplace_additem.html', {'form': form})
 
-    def post(self, request, *args, **kwargs):
-        form = CustomItemCreationForm(request.POST)
+class MarketSearchView(View):
 
-        if form.is_valid():
-            item = form.save(commit=False)
-            item.user = request.user   
-            item.save()
+    def get(self, request):
 
-            return redirect('marketplace_userProfile:profile')
+        query = request.GET.get("q", "").strip()
+        category = request.GET.get("category", "").strip()
 
-        return render(request, 'marketplace_additem.html', {'form': form})
+        # -------------------------
+        # BASE QUERYSET
+        # -------------------------
+        items = Item.objects.all()
+
+        # -------------------------
+        # CATEGORY FILTER
+        # -------------------------
+        if category:
+            items = items.filter(category=category)
+
+        # -------------------------
+        # KEYWORD SEARCH
+        # -------------------------
+        if query:
+            words = query.split()
+
+            q_filter = Q()
+            for word in words:
+                q_filter |= Q(title__icontains=word)
+                q_filter |= Q(description__icontains=word)
+
+            # MAIN DB MATCHES
+            main_matches = items.filter(q_filter)
+
+            # INDEX DB MATCHES
+            index_matches = ImageIndex.objects.using("index_db").filter(
+                search_text__icontains=query
+            )
+
+            item_ids = list(index_matches.values_list("item_id", flat=True))
+
+            # COMBINE SAFELY
+            items = Item.objects.filter(
+                Q(id__in=item_ids) | Q(id__in=main_matches.values_list("id", flat=True))
+            )
+
+        # -------------------------
+        # FINAL ORDERING
+        # -------------------------
+        items = items.distinct().order_by("-created_at")
+
+        return render(request, "marketplace_searchitem.html", {
+            "items": items,
+            "query": query,
+            "selected_category": category,
+        })

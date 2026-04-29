@@ -1,6 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import User
-from django.utils import timezone
 
 ITEM_CONDITION = [
     ("NEW", "New"),
@@ -44,3 +43,20 @@ class Book(models.Model):
 
     def __str__(self):
         return f"{self.item.title} (Book)"
+
+
+# SECOND DATABASE MODEL
+class ImageIndex(models.Model):
+    item_id = models.IntegerField(db_index=True)
+    image_path = models.CharField(max_length=255, blank=True, null=True)
+    search_text = models.TextField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"Index for Item {self.item_id}"
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['item_id']),
+        ]
