@@ -15,45 +15,37 @@
   <p>Find books, electronics, and equipment</p>
 
   <div class="search-box">
-  <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
 
-  <!-- KEYWORD SEARCH -->
-  <input type="text"
-         name="q"
-         placeholder="Search by keyword..."
-         value="{{ query }}">
+    <!-- KEYWORD + CATEGORY COMBINED FORM -->
+    <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
 
-  <button type="submit">Search</button>
-  </form>
+      <input type="text"
+             name="q"
+             placeholder="Search books, electronics, equipment..."
+             value="{{ query }}">
 
+      <select name="category">
+        <option value="">All Items</option>
 
-  <div class="search-divider"></div>
+        <option value="BOOKS" {% if selected_category == "BOOKS" %}selected{% endif %}>
+          Books
+        </option>
 
-  <!-- CATEGORY TITLE -->
-  <h3 class="search-category-title">Search by Category</h3>
+        <option value="ELECTRONICS" {% if selected_category == "ELECTRONICS" %}selected{% endif %}>
+          Electronics
+        </option>
 
+        <option value="EQUIPMENT" {% if selected_category == "EQUIPMENT" %}selected{% endif %}>
+          Equipment
+        </option>
 
-  <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
-  <!-- CATEGORY FILTER -->
-  <select name="category" onchange="this.form.submit()">
-    <option value="">All Items</option>
+      </select>
 
-    <option value="BOOKS" {% if selected_category == "BOOKS" %}selected{% endif %}>
-      Books
-    </option>
+      <button type="submit">Search</button>
 
-    <option value="ELECTRONICS" {% if selected_category == "ELECTRONICS" %}selected{% endif %}>
-      Electronics
-    </option>
+    </form>
 
-    <option value="EQUIPMENT" {% if selected_category == "EQUIPMENT" %}selected{% endif %}>
-      Equipment
-    </option>
-  </select>
-
-  </form>
   </div>
-
 </section>
 
 {% if not request.user.is_authenticated %}
@@ -62,28 +54,88 @@
   </p>
 {% endif %}
 
-<!-- RESULTS -->
+
+<!-- ITEM RESULTS -->
 <section class="items-container {% if not request.user.is_authenticated %}guest-view{% endif %}">
 
 {% for item in items %}
   <div class="item-card">
 
+    <!-- IMAGE -->
     <div class="item-image">
       {% if item.image %}
-        <img src="{{ item.image.url }}">
+        <img src="{{ item.image.url }}" alt="{{ item.title }}">
+      {% else %}
+        <img src="{% static 'images/default.png' %}" alt="No Image">
       {% endif %}
     </div>
 
-    <div class="item-title">{{ item.title }}</div>
-    <div class="item-category">{{ item.category }}</div>
+    <!-- CONTENT -->
+    <div class="item-content">
 
-    <div class="item-description">
-      {{ item.description|truncatewords:15 }}
+      <div class="item-title">{{ item.title }}</div>
+
+      <div class="item-category">
+        {{ item.get_category_display }}
+      </div>
+
+      <div class="item-price">
+        ${{ item.price }}
+      </div>
+
+      <div class="item-description">
+        {{ item.description|truncatewords:15 }}
+      </div>
+
+      {% if item.category == "BOOKS" and item.book %}
+      <div class="item-extra">
+        📚 {{ item.book.author }}
+      </div>
+      {% endif %}
+
     </div>
 
-    <div class="item-price">${{ item.price }}</div>
+    <!-- ACTIONS -->
+    <div class="item-actions">
+
+      {% if request.user.is_authenticated %}
+
+        <!-- REQUEST TO BUY -->
+        <form method="POST" action=" ">
+          {% csrf_token %}
+
+          <input type="hidden" name="content"
+                 value="Hi, I would like to request to buy this item.">
+
+          <button type="submit" class="buy-btn">
+            Request to Buy
+          </button>
+        </form>
+
+        <!-- MESSAGE SELLER -->
+        <form method="POST" action=" ">
+          {% csrf_token %}
+
+          <input type="hidden" name="content"
+                 value="Hi, I have a question about this item.">
+
+          <button type="submit" class="message-btn">
+            Message Seller
+          </button>
+        </form>
+
+      {% else %}
+
+        <button class="login-required-btn" disabled>
+          Login to Interact
+        </button>
+
+      {% endif %}
+
+    </div>
 
   </div>
+
 {% empty %}
   <p style="text-align:center;">No items found.</p>
 {% endfor %}

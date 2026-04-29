@@ -426,7 +426,8 @@ body {
   background: linear-gradient(135deg, #8f1233, #b31942);
 }
 
-/***********************************ITEM CONTEINER*******************************/
+
+/****************************************ITEM CONTEINER***********************************/
 
 /* ITEMS GRID */
 .items-container {
@@ -560,7 +561,170 @@ body {
 }
 
 
-/***********************************ITEM CONTEINER*******************************/
+/********************************END ITEM CONTEINER***************************************/
+
+/***********************************SEARCH CATEGORY SECTION*******************************/
+.search-divider {
+  width: 70%;
+  height: 3px;
+  margin: 40px auto;
+  border-radius: 50px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(179, 25, 66, 0.8),
+    #fdb515,
+    rgba(179, 25, 66, 0.8),
+    transparent
+  );
+
+  position: relative;
+  opacity: 0.9;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* glowing center dot effect */
+.search-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--red);
+}
+
+
+
+/*******************************END SEARCH CATEGORY SECTION*******************************/
+
+
+/*******************************SEARCH CATEGORY DROPDOWN*********************************/
+
+.search-box select {
+  display: block;
+  margin: 15px auto 0;
+
+  width: 35%;          /* reduced from 60% */
+  max-width: 320px;    /* prevents it from getting too wide */
+
+  padding: 12px 18px;  /* slightly tighter so it matches new width */
+
+  border-radius: 40px;
+  border: 2px solid var(--dark-gray);
+
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark-gray);
+
+  background: var(--white);
+  outline: none;
+  cursor: pointer;
+
+  appearance: none;
+
+  text-align: center;
+
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+
+  transition: 0.25s ease;
+}
+
+/* hover */
+.search-box select:hover {
+  border-color: var(--mid-gray);
+}
+
+/* focus */
+.search-box select:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(179, 25, 66, 0.2);
+}
+
+/*******************************END SEARCH CATEGORY DROPDOWN*******************************/
+
+/*****************************************************************************************/
+.buy-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+
+  font-weight: 700;
+  font-size: 13px;
+
+  color: white;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #b31942, #d72655);
+  transition: 0.2s ease;
+}
+
+.buy-btn:hover {
+  background: linear-gradient(135deg, #8f1233, #b31942);
+}
+
+.login-required-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+
+  border: none;
+  background: #ccc;
+  color: #555;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/****SEARCH ***/
+.buy-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+
+  font-weight: 700;
+  font-size: 13px;
+
+  color: white;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #b31942, #d72655);
+}
+
+.buy-btn:hover {
+  background: linear-gradient(135deg, #8f1233, #b31942);
+}
+
+.message-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+
+  font-weight: 700;
+  font-size: 13px;
+
+  color: white;
+  cursor: pointer;
+
+  background: linear-gradient(135deg, #555, #777);
+}
+
+.message-btn:hover {
+  background: #333;
+}
+/**************************************************************************************/
+
+
+
+  
 
 /* CTA BUTTON */
 .card .cta {
