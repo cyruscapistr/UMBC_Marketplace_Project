@@ -393,7 +393,7 @@ body {
 }
 
 
-/* ITEMS GRID */
+/* ADD ITEMS BTN  */
 
 .item-btn {
   width: 220px;              
@@ -426,76 +426,141 @@ body {
   background: linear-gradient(135deg, #8f1233, #b31942);
 }
 
+/***********************************ITEM CONTEINER*******************************/
+
+/* ITEMS GRID */
 .items-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* smaller cards */
-  padding: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 20px;
+  padding: 25px;
   justify-items: center;
 }
 
+/* CARD */
 .item-card {
-  width: 320px;
-  height: 320px;   
+  width: 100%;
+  max-width: 280px;
   background: #fff;
-  border-radius: 18px; 
+  border-radius: 16px;
+  overflow: hidden;
+
   box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  transition: 0.25s ease;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* HOVER */
+.item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.18);
+}
+
+/* FULL IMAGE */
+.item-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* CONTENT WRAPPER */
+.item-content {
   padding: 12px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transition: 0.3s;
+  gap: 8px;
+  text-align: center;
 }
 
-.item-card:hover {
-  transform: translateY(-5px);
+/* TITLE */
+.item-content h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111;
+  margin: 0;
+  line-height: 1.2;
 }
 
-.item-card img {
-  width: 100%;
-  height: 90px;
-  object-fit: cover;
-  border-radius: 18px;
-}
-
-.item-card h3 {
+/* CATEGORY */
+.item-category {
   font-size: 13px;
-  margin: 6px 0 2px;
-  text-align: center;
-}
-
-.item-card p {
-  font-size: 11px;
   color: #777;
+}
+
+/* PRICE BADGE */
+.item-price {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  background: linear-gradient(135deg, #b31942, #d72655);
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+/* DESCRIPTION BOX */
+.item-description {
+  font-size: 12px;
+  color: #444;
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 10px;
   text-align: center;
-  margin: 2px 0;
+  min-height: 40px;
 }
 
-/* ACTION BUTTONS */
+/* BOOK INFO */
+.item-extra {
+  font-size: 12px;
+  color: #555;
+}
+
+/* BUTTON AREA */
 .item-actions {
-  margin-top: 5px;
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  margin-top: auto;
 }
 
+/* BUTTONS */
+.item-actions button,
+.item-actions form button {
+  flex: 1;
+  padding: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+/* EDIT */
 .edit-btn {
   background: #555;
   color: white;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 20px;
-  cursor: pointer;
 }
 
+.edit-btn:hover {
+  background: #333;
+}
+
+/* DELETE */
 .delete-btn {
   background: #b31942;
   color: white;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 20px;
-  cursor: pointer;
 }
 
+.delete-btn:hover {
+  background: #8f1233;
+}
+
+
+/***********************************ITEM CONTEINER*******************************/
 
 /* CTA BUTTON */
 .card .cta {

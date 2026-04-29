@@ -1,20 +1,36 @@
-from django.shortcuts import render, redirect
-from django.views.generic import View
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views import View
+from django.contrib.auth.mixins import LoginRequiredMixin
+
 from .forms import CustomItemCreationForm
+from .models import Item
 
 
-class MarketAddItemView(View):
+# -------------------------
+# ADD ITEM VIEW
+# -------------------------
+class MarketAddItemView(LoginRequiredMixin, View):
+    template_name = "marketplace_additem.html"
 
-    def get(self, request, *args, **kwargs):
+    def get(self, request):
         form = CustomItemCreationForm()
-        return render(request, 'marketplace_additem.html', {'form': form})
+        return render(request, self.template_name, {"form": form})
 
-    def post(self, request, *args, **kwargs):
+    def post(self, request):
         form = CustomItemCreationForm(request.POST, request.FILES)
 
         if form.is_valid():
-            form.save(user=request.user)  
+            form.save(user=request.user)
+            return redirect("marketplace_userProfile:profile")
 
-            return redirect('marketplace_userProfile:profile')
+        return render(request, self.template_name, {"form": form})
 
-        return render(request, 'marketplace_additem.html', {'form': form})
+
+# -------------------------
+# DELETE ITEM VIEW
+# -------------------------
+def delete_item(request, item_id):
+    item = get_object_or_404(Item, id=item_id, user=request.user)
+    item.delete()
+    
+    return redirect("marketplace_userProfile:profile")

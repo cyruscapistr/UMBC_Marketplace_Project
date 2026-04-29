@@ -14,7 +14,7 @@
   <h2>🏷️ Sell an Item</h2>
   <div class="title-divider"></div>
 
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
   {% csrf_token %}
 
   <!-- ITEM FIELDS -->
@@ -127,6 +127,17 @@
       {% endif %}
     </div>
 
+  </div>
+
+  <div class="form-group">
+  {{ form.image }}
+  {% if form.image.errors %}
+    <div class="error-message">
+      {% for error in form.image.errors %}
+        <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
   </div>
 
   <!-- SUBMIT -->

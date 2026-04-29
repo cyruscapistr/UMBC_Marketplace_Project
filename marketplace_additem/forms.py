@@ -17,6 +17,7 @@ class CustomItemCreationForm(forms.ModelForm):
             "price",
             "condition",
             "category",
+            "image",
         ]
 
         error_messages = {
