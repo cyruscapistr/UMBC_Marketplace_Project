@@ -138,19 +138,19 @@ MEDIA_ROOT = BASE_DIR / 'media'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "bayziblotkckwo6fuwkl",
-        "USER": "uzsht5n3crpmvtus7v9x",
-        "PASSWORD": "5KIeI5F3PO0nDewp8G5GQZtr1ZRcnh",
-        "HOST": "bayziblotkckwo6fuwkl-postgresql.services.clever-cloud.com",
-        "PORT": "5432",
+        "NAME": os.environ.get('DBNAME'),
+        "USER": os.environ.get('DBUSER'),
+        "PASSWORD": os.environ.get('DBPASSWORD'),
+        "HOST": os.environ.get('DB_HOST'),
+        "PORT": os.environ.get('DB_PORT'),
     },
     "index_db": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "blgoa3qvltbfa2kurzfs",
-        "USER": "udamn6kdzvmxvsakp31p",
-        "PASSWORD": "tLGvhNbUroHuMPa9IPxffPuVeBo2nX",
-        "HOST": "blgoa3qvltbfa2kurzfs-postgresql.services.clever-cloud.com",
-        "PORT": "5432",
+        "NAME": os.environ.get('DB_INDX_NAME'),
+        "USER": os.environ.get('DB_INDX_USER'),
+        "PASSWORD": os.environ.get('DB_INDX_PASSWORD'),
+        "HOST": os.environ.get('DB_INDX_HOST'),
+        "PORT": os.environ.get('DB_INDX_PORT'),
     }
 }
 
