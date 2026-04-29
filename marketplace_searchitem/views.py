@@ -1,50 +1,78 @@
 from django.views import View
 from django.shortcuts import render
-from marketplace_additem.models import Item
 from django.db.models import Q
+from marketplace_additem.models import Item, ImageIndex
 
 
 class MarketSearchView(View):
-
     def get(self, request):
 
+        # -------------------------
+        # INPUTS
+        # -------------------------
         query = request.GET.get("q", "").strip()
         category = request.GET.get("category", "").strip()
 
-        print("QUERY:", query)
-        print("CATEGORY:", category)
+        # -------------------------
+        # BASE ITEMS
+        # -------------------------
+        items = list(Item.objects.all())
 
         # -------------------------
-        # BASE QUERYSET
-        # -------------------------
-        items = Item.objects.all()
-
-        # -------------------------
-        # CATEGORY FILTER (always applied if selected)
+        # CATEGORY FILTER (BUTTONS)
         # -------------------------
         if category:
-            items = items.filter(category=category)
+            items = [item for item in items if item.category == category]
 
         # -------------------------
-        # KEYWORD SEARCH (ONLY ON BUTTON SUBMIT)
+        # KEYWORD SEARCH
         # -------------------------
         if query:
             words = query.split()
 
+            # --- MAIN DB ---
             q = Q()
             for word in words:
                 q |= Q(title__icontains=word)
                 q |= Q(description__icontains=word)
 
-            items = items.filter(q)
+            main_matches = list(Item.objects.filter(q))
+
+            # --- INDEX DB ---
+            index_q = Q()
+            for word in words:
+                index_q |= Q(search_text__icontains=word)
+
+            index_ids = list(
+                ImageIndex.objects.using("index_db")
+                .filter(index_q)
+                .values_list("item_id", flat=True)
+            )
+
+            index_matches = list(Item.objects.filter(id__in=index_ids))
+
+            # --- MERGE ---
+            items = main_matches + index_matches
 
         # -------------------------
-        # FINAL ORDERING
+        # REMOVE DUPLICATES
         # -------------------------
-        items = items.distinct().order_by("-created_at")
+        seen = set()
+        final_items = []
+
+        for item in items:
+            if item.id not in seen:
+                final_items.append(item)
+                seen.add(item.id)
+
+        # -------------------------
+        # SORT
+        # -------------------------
+        final_items.sort(key=lambda x: x.created_at, reverse=True)
 
         return render(request, "marketplace_searchitem.html", {
-            "items": items,
+            "items": final_items,
             "query": query,
             "selected_category": category,
+            "user": request.user
         })
