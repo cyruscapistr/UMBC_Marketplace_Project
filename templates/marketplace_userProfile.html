@@ -29,10 +29,10 @@ Hello Profile in Django!!!
 <!-- CATEGORY FILTER -->
 <div class="categories">
 
-  <button class="cat-btn" onclick="window.location.href='?category=books'">Books</button>
-  <button class="cat-btn" onclick="window.location.href='?category=electronics'">Electronics</button>
-  <button class="cat-btn" onclick="window.location.href='?category=equipment'">Equipment</button>
-  <button class="cat-btn" onclick="window.location.href=''">All</button>
+  <button class="cat-btn" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=BOOKS'">Books</button>
+  <button class="cat-btn" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=ELECTRONICS'">Electronics</button>
+  <button class="cat-btn" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=EQUIPMENT'">Equipment</button>
+  <button class="cat-btn" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch' %}'">All</button>
 
 </div>
 </section>
