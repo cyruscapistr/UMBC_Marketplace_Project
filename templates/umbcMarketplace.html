@@ -29,6 +29,7 @@ Hello Django!
 <!-- CATEGORIES -->
 <section class="categories">
   <!--Find URL group with namespace = 'marketplace_booksdirectory', with path name = itemsearch-->>
+  <!--...categroy=BOOKS/ELECTRONICS/EQUIPMENT are referenced in marketplace_bookstoredirectory.html-->
   <div class="card" onclick="window.location.href='{% url 'marketplace_booksdirectory:itemsearch'%}?category=BOOKS' ">
     <img src="{% static 'images/books_img.png' %}" alt="Books">
     <h3>Books</h3>
