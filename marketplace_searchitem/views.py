@@ -7,30 +7,30 @@ from marketplace_additem.models import Item, ImageIndex
 class MarketSearchView(View):
     def get(self, request):
 
-        # -------------------------
-        # INPUTS
-        # -------------------------
+      
+        # THIS CODE GET CATEGORY AND KEYWORK INPUT FROM THE USER
+   
         query = request.GET.get("q", "").strip()
         category = request.GET.get("category", "").strip()
 
-        # -------------------------
-        # BASE ITEMS
-        # -------------------------
+     
+    
+        
         items = list(Item.objects.all())
 
-        # -------------------------
-        # CATEGORY FILTER (BUTTONS)
-        # -------------------------
+
+        # THIS IS THE CATEGORY FILTER (BUTTONS)
+    
         if category:
             items = [item for item in items if item.category == category]
 
-        # -------------------------
-        # KEYWORD SEARCH
-        # -------------------------
+      
+        # THIS IS SEARCHING BY KEYWORD DEPENDING ON USER INPUT
+        
         if query:
             words = query.split()
 
-            # --- MAIN DB ---
+            # -------- SEARCH MAIN DB ----------
             q = Q()
             for word in words:
                 q |= Q(title__icontains=word)
@@ -38,7 +38,7 @@ class MarketSearchView(View):
 
             main_matches = list(Item.objects.filter(q))
 
-            # --- INDEX DB ---
+            # -------- SEARCH INDEX DB ------------
             index_q = Q()
             for word in words:
                 index_q |= Q(search_text__icontains=word)
@@ -54,9 +54,9 @@ class MarketSearchView(View):
             # --- MERGE ---
             items = main_matches + index_matches
 
-        # -------------------------
+      
         # REMOVE DUPLICATES
-        # -------------------------
+       
         seen = set()
         final_items = []
 
@@ -65,9 +65,9 @@ class MarketSearchView(View):
                 final_items.append(item)
                 seen.add(item.id)
 
-        # -------------------------
-        # SORT
-        # -------------------------
+        
+        # SORT ITEMS By CATEGORY
+       
         final_items.sort(key=lambda x: x.created_at, reverse=True)
 
         return render(request, "marketplace_searchitem.html", {

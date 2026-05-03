@@ -44,7 +44,7 @@ Hello Profile in Django!!!
 
 
 {% load static %}
-<!-- ITEMS -->
+<!------------------------ ITEMS SECTION ------------------------>
  
 <div class="items-container">
 
@@ -86,15 +86,34 @@ Hello Profile in Django!!!
       <button class="edit-btn">Edit</button>
 
       <form method="POST"
-        action="{% url 'marketplace_additem:delete_item' item.id %}"
-        onsubmit="return confirmDelete(event)">
-        {% csrf_token %}
 
+        action="{% url 'marketplace_additem:delete_item' item.id %}"
+        onsubmit="return openDeleteModal(event, this)">
+
+        {% csrf_token %}
         <button type="submit" class="delete-btn">Delete</button>
+        
       </form>
 
     </div>
 
+
+<!---------------- DELETE ITEMS POPUP MESSAGE --------------->
+    <div id="deleteModal" class="delete-modal">
+      <div class="delete-box">
+
+        <h3>⚠️ Delete Item</h3>
+        <p>Are you sure you want to delete this item?</p>
+        <p class="warning">This action cannot be undone.</p>
+
+        <div class="modal-actions">
+          <button onclick="closeDeleteModal()" class="cancel-btn">Cancel</button>
+          <button onclick="confirmDeleteAction()" class="confirm-btn">Delete</button>
+        </div>
+
+      </div>
+    </div>
+<!-------------- END DELETE ITEMS POPUP MESSAGE -------------->    
   </div>
 
   {% empty %}
@@ -105,9 +124,11 @@ Hello Profile in Django!!!
 
 </div>
 
- 
+<!---------------------- END ITEMS SECTION ---------------------->
 
-<!-- MESSAGES SECTION -->
+
+
+<!----------------------- MESSAGES SECTION ----------------------->
 
 <div class="messages-wrapper">
  <!-- SIDE MENU -->
@@ -149,7 +170,7 @@ Hello Profile in Django!!!
           {{ message.content|truncatechars:100 }}
         </p>
 
-        <button class="read-btn" onclick="toggleMessage({{ message.id }})">
+        <button class="read-btn" onclick="toggleMessage({ message.id })">
           Read More
         </button>
 
@@ -198,6 +219,8 @@ Hello Profile in Django!!!
 
 </div>
 </div>
+
+<!----------------------- END MESSAGES SECTION ----------------------->
 
 <script>
   function showMessages(type, el) 
@@ -250,19 +273,31 @@ Hello Profile in Django!!!
 }
  </script>
 
+
+<!----------------------- SCRIP FOR POPUP MESSAGES SECTION ----------------------->
+
 <script>
-function confirmDelete(event) {
-  const confirmed = confirm(
-    "⚠️ Are you sure you want to delete this item?\nThis action cannot be undone."
-  );
+let currentForm = null;
 
-  if (!confirmed) {
-    event.preventDefault(); // stop form submission
-    return false;
+function openDeleteModal(event, form) {
+  event.preventDefault(); // stop normal submit
+  currentForm = form;
+  document.getElementById("deleteModal").style.display = "flex";
+  return false;
+}
+
+function closeDeleteModal() {
+  document.getElementById("deleteModal").style.display = "none";
+  currentForm = null;
+}
+
+function confirmDeleteAction() {
+  if (currentForm) {
+    currentForm.submit(); // now actually delete
   }
-
-  return true;
 }
 </script>
+<!-----------------------END SCRIP FOR POPUP MESSAGES SECTION -------------------->
+
 
 {% endblock %}

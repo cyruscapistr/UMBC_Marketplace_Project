@@ -43,6 +43,10 @@ urlpatterns = [
 
     path('search/', include('marketplace_searchitem.urls')),
 
+
+    path('messages/', include('marketplace_message.urls')),
+
+
      
 ]
 

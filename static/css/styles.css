@@ -722,7 +722,7 @@ body {
 }
 /**************************************************************************************/
 
-/****************LIGHT PREVIEW CSS (LOG OUT USERS)************************************/
+/****************LIGHT PREVIEW FOR (LOG OUT USERS)************************************/
 
 /* GUEST MODE: soft preview layer */
 .guest-view .item-card {
@@ -786,11 +786,76 @@ body {
   background: #8f1233;
 }
 
+/****************************END PREVIEW FOR (LOG OUT USERS)***************************/
 
-/**************************************************************************************/
+/***********************************POPUP MESSAGE SECTION*****************************/
+/* POPUP MESSAGE MODAL */
+.delete-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* POPUP BOX */
+.delete-box {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  width: 300px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+.delete-box h3 {
+  margin-bottom: 10px;
+  color: #b31942;
+}
+
+.warning {
+  font-size: 13px;
+  color: #777;
+}
+
+/* BUTTONS */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  background: #555;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  width: 45%;
+  cursor: pointer;
+}
+
+.confirm-btn {
+  background: #b31942;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 20px;
+  width: 45%;
+  cursor: pointer;
+}
+
+/*****************************END POPUP MESSAGE SECTION*********************************/
+
+
 
   
-
+/**************************************************************************************/
 /* CTA BUTTON */
 .card .cta {
   display: block;
@@ -824,7 +889,9 @@ button:active {
   filter: brightness(0.95);
 }
 
-/* MESSAGE SECTION STYLE */
+/**************************************************************************************/
+
+/********************************* MESSAGE SECTION STYLE *****************************/
 
 .messages-section {
   margin: 40px 20px;
@@ -978,3 +1045,5 @@ h2.messages-sectioncenter {
   padding: 15px;
   border-radius: 10px;
 }
+
+/****************************END MESSAGE SECTION STYLE********************************/

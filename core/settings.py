@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     'marketplace_userProfile',
     'marketplace_additem',
     'marketplace_searchitem',
+    'marketplace_message',
     
     
 ]

@@ -15,9 +15,9 @@ CATEGORY_CHOICES = [
 ]
 
 
-# -------------------------
+
 # DEFAULT DATABASE
-# -------------------------
+
 class Item(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
 
@@ -48,9 +48,8 @@ class Book(models.Model):
         return f"{self.item.title} (Book)"
 
 
-# -------------------------
 # INDEX DATABASE
-# -------------------------
+
 class ImageIndex(models.Model):
     item_id = models.PositiveIntegerField(db_index=True, unique=True)
     image_path = models.CharField(max_length=255, blank=True, null=True)

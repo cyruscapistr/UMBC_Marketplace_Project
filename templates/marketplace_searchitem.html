@@ -16,7 +16,8 @@
 
   <div class="search-box">
 
-  <!-- KEYWORD SEARCH -->
+  <!------------------------- KEYWORD SEARCH -------------------------->
+   
   <form method="GET" action="{% url 'marketplace_searchitem:search' %}">
 
     <input type="text" name="q" placeholder="Search by keyword..." value="{{ query }}">
@@ -27,12 +28,13 @@
 
   <div class="search-divider"></div>
 
-  <!-- CATEGORY TITLE -->
+  <!----------------------- CATEGORY TITLE --------------------------->
   <h3 class="search-category-title">Search by Category</h3>
 
 
   <form method="GET" action="{% url 'marketplace_searchitem:search' %}" class="search-form">
-  <!-- CATEGORY FILTER -->
+
+  <!----------------- CATEGORY FILTER ------------------------------->
   <select name="category" onchange="this.form.submit()" class="search-select">
     <option value="">All Items</option>
 
@@ -61,13 +63,13 @@
 {% endif %}
 
 
-<!-- ITEM RESULTS -->
+<!--------------------------- ITEM RESULTS --------------------------------------->
 <section class="items-container {% if not request.user.is_authenticated %}guest-view{% endif %}">
 
 {% for item in items %}
   <div class="item-card">
 
-    <!-- IMAGE -->
+    <!---------------------------- IMAGE -------------------------------------->
     <div class="item-image">
       {% if item.image %}
         <img src="{{ item.image.url }}" alt="{{ item.title }}">
@@ -76,7 +78,7 @@
       {% endif %}
     </div>
 
-    <!-- CONTENT -->
+    <!------------------------------------ CONTENT ------------------------>
     <div class="item-content">
 
       <div class="item-title">{{ item.title }}</div>
@@ -101,7 +103,7 @@
 
     </div>
 
-    <!-- ACTIONS -->
+    <!------------------------ ACTIONS -------------------------------------->
     <div class="item-actions">
 
       {% if request.user.is_authenticated %}
@@ -118,7 +120,7 @@
           </button>
         </form>
 
-        <!-- MESSAGE SELLER -->
+        <!-------------------------- MESSAGE SELLER --------------------->
         <form method="POST" action=" ">
           {% csrf_token %}
 
