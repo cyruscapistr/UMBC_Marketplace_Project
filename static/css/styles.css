@@ -932,7 +932,7 @@ h2.messages-sectioncenter {
   color: #555;
 }
 
-.read-btn {
+.read-btn, .reply-btn {
   margin-top: 10px;
   background: #555;
   color: white;
@@ -942,7 +942,7 @@ h2.messages-sectioncenter {
   cursor: pointer;
 }
 
-.read-btn:hover {
+.read-btn:hover, .reply-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 20px rgba(179, 25, 66, 0.4);
   background: linear-gradient(135deg, #8f1233, #b31942);

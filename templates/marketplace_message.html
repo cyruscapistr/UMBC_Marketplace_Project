@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="form-container">
+
+  <div class="form-box">
+
+    <h2>
+      {% if action_type == "buy" %}
+        Request to Buy
+      {% else %}
+        Send Message
+      {% endif %}
+    </h2>
+
+    <h3>{{ item.title }}</h3>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        {{ form.message_content }}
+      </div>
+
+      {% if action_type == "buy" %}
+      <div class="form-group">
+        {{ form.place }}
+      </div>
+      {% endif %}
+
+      <button type="submit" class="formsubmit-btn">
+        Send
+      </button>
+
+    </form>
+
+  </div>
+
+</div>
+
+{% endblock %}

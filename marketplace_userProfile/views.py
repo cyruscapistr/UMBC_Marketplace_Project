@@ -1,28 +1,27 @@
 from django.shortcuts import render, redirect
 from django.views.generic import View
-from marketplace_userProfile.models import Message
-from marketplace_additem.models import Item 
+from django.contrib.auth.mixins import LoginRequiredMixin
+
+from marketplace_message.models import Message
+from marketplace_additem.models import Item
 
 
+class MarketProfileView(LoginRequiredMixin, View):
+    login_url = '/login/'
 
-# Create your views here.
-class MarketProfileView(View):
-    login_url = '/login/'  # optional
+    def get(self, request, *args, **kwargs):
 
-    def get(self, request, *args, **kwargs): 
+        if not request.user.is_authenticated:
+            return redirect('login')
 
-        
+        user = request.user
 
-        inbox_messages = Message.objects.filter(receiver=request.user)
-        sent_messages = Message.objects.filter(sender=request.user)
+        inbox_messages = Message.objects.select_related('sender', 'item').filter(receiver=user).order_by('-message_date')
 
-        items = Item.objects.filter(user=request.user).order_by('-created_at')
+        sent_messages = Message.objects.select_related('receiver', 'item').filter(sender=user).order_by('-message_date')
 
-        context = {
+        items = Item.objects.filter(user=user).order_by('-created_at')
 
-        "inbox_messages": inbox_messages,
-        "sent_messages": sent_messages,
-        "items": items, 
+        context = {"inbox_messages": inbox_messages, "sent_messages": sent_messages, "items": items,}
 
-        }
         return render(request, 'marketplace_userProfile.html', context)

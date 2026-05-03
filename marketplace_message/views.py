@@ -8,8 +8,16 @@ from .forms import MessageForm
 def send_message(request, item_id, action_type):
     item = get_object_or_404(Item, id=item_id)
 
-   
-    receiver = item.user   
+    receiver = item.user
+
+    reply_to = request.GET.get("reply_to")
+
+    if reply_to:
+        from django.contrib.auth.models import User
+        receiver = get_object_or_404(User, id=reply_to)
+
+  
+    next_url = request.GET.get("next", "home")
 
     if request.method == "POST":
         form = MessageForm(request.POST)
@@ -20,20 +28,14 @@ def send_message(request, item_id, action_type):
             message.receiver = receiver
             message.item = item
 
-         
+            
             if action_type == "buy":
-                message.message_content = (
-                    f"Hi, I would like to buy this item.\n\n"
-                    + message.message_content
-                )
+                message.message_content = ("Hi, I would like to buy this item.\n\n" + message.message_content) 
 
             message.save()
-            return redirect("home")  # or profile
+            return redirect(next_url)
+
     else:
         form = MessageForm()
 
-    return render(request, "message/send_message.html", {
-        "form": form,
-        "item": item,
-        "action_type": action_type
-    })
+    return render(request, "marketplace_message.html", {"form": form, "item": item, "action_type": action_type})

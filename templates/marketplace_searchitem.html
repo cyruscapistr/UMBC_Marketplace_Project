@@ -108,35 +108,21 @@
 
       {% if request.user.is_authenticated %}
 
-        <!-- REQUEST TO BUY -->
-        <form method="POST" action=" ">
-          {% csrf_token %}
+        <!--------- REQUEST TO BUY AN ITEM---------->
+        <a href="{% url 'marketplace_message:send' item.id 'buy' %}?next=home">
 
-          <input type="hidden" name="content"
-                 value="Hi, I would like to request to buy this item.">
-
-          <button type="submit" class="buy-btn">
-            Request to Buy
-          </button>
-        </form>
+          <button type="button" class="buy-btn">Request to Buy</button>
+        </a>
 
         <!-------------------------- MESSAGE SELLER --------------------->
-        <form method="POST" action=" ">
-          {% csrf_token %}
-
-          <input type="hidden" name="content"
-                 value="Hi, I have a question about this item.">
-
-          <button type="submit" class="message-btn">
-            Message Seller
-          </button>
-        </form>
+        <a href="{% url 'marketplace_message:send' item.id 'message' %}?next=home">
+          
+          <button type="button" class="message-btn">Message Seller</button>
+        </a>
 
       {% else %}
 
-        <button class="login-required-btn" disabled>
-          Login to Interact
-        </button>
+        <button class="login-required-btn" disabled>Login to Interact</button>
 
       {% endif %}
 

@@ -155,11 +155,11 @@ Hello Profile in Django!!!
   <div id="inbox-box">
     <div class="message-list">
       {% for message in inbox_messages %}
-      <div class="message-item">
+       <div class="message-item">
 
         <div class="message-header">
-          <h4>{{ message.item.title }}</h4>
-          <span class="message-date">{{ message.created_at }}</span>
+         <h4>{{ message.item.title }}</h4>
+          <span class="message-date">{{ message.message_date }}</span>
         </div>
 
         <p class="sender">
@@ -167,53 +167,65 @@ Hello Profile in Django!!!
         </p>
 
         <p class="message-preview">
-          {{ message.content|truncatechars:100 }}
+          {{ message.message_content|truncatechars:100 }}
         </p>
 
-        <button class="read-btn" onclick="toggleMessage({ message.id })">
-          Read More
-        </button>
+        <button class="read-btn" onclick="toggleMessage('{{ message.id }}')">Read More</button>
+
+        <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
+          <button class="reply-btn">Reply</button>
+        </a>
 
         <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
-          <p>{{ message.content }}</p>
+          <p>{{ message.message_content }}</p>
+
+          {% if message.place %}
+           <p><strong>Meeting Place:</strong> {{ message.place.place_name }}</p>
+          {% endif %}
         </div>
 
-      </div>
-      {% empty %}
+        </div>
+        {% empty %}
         <p style="text-align:center;">No messages yet.</p>
-      {% endfor %}
+        {% endfor %}
     </div> 
   </div>  
+  
 
   <div id="sent-box" style="display:none;">
-
     <div class="message-list">
       {% for message in sent_messages %}
       <div class="message-item">
 
         <div class="message-header">
           <h4>{{ message.item.title }}</h4>
-          <span class="message-date">{{ message.created_at }}</span>
+          <span class="message-date">{{ message.message_date }}</span>
         </div>
 
         <p><strong>To:</strong> {{ message.receiver.username }}</p>
 
         <p class="message-preview">
-          {{ message.content|truncatechars:100 }}
+          {{ message.message_content|truncatechars:100 }}
         </p>
 
-     <button class="read-btn" onclick="toggleMessage('{{ message.id }}')">
-       Read More
-     </button>
+        <button class="read-btn" onclick="toggleMessage('{{ message.id }}')">Read More</button>
 
-      <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
-        <p>{{ message.content }}</p>
-      </div>
+        <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
+          <button class="reply-btn">Reply</button>
+        </a>
+
+        <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
+          <p>{{ message.message_content }}</p>
+
+          {% if message.place %}
+            <p><strong>Meeting Place:</strong> {{ message.place.place_name }}</p>
+          {% endif %}
+        </div>
 
       </div>
-      {% empty %}
-        <p style="text-align:center;">No sent messages yet.</p>
-      {% endfor %}
+          {% empty %}
+            <p style="text-align:center;">No sent messages yet.</p>
+          {% endfor %}
     </div>
   </div>
 
@@ -298,6 +310,5 @@ function confirmDeleteAction() {
 }
 </script>
 <!-----------------------END SCRIP FOR POPUP MESSAGES SECTION -------------------->
-
 
 {% endblock %}
