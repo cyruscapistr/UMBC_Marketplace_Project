@@ -77,6 +77,17 @@ class CustomItemCreationForm(forms.ModelForm):
             item.save()
 
             if item.category == "BOOKS":
+
+                #Replaced previous code to support editting existing objects in database
+                book, created = Book.objects.get_or_create(item=item)
+
+                book.author = self.cleaned_data.get("author")
+                book.isbn = self.cleaned_data.get("isbn")
+                book.course = self.cleaned_data.get("course")
+                book.edition = self.cleaned_data.get("edition")
+
+                book.save()
+                ''' The oode below will create book if item category is books
                 Book.objects.create(
                     item=item,
                     author=self.cleaned_data.get("author"),
@@ -84,5 +95,6 @@ class CustomItemCreationForm(forms.ModelForm):
                     course=self.cleaned_data.get("course"),
                     edition=self.cleaned_data.get("edition"),
                 )
+                '''
 
         return item

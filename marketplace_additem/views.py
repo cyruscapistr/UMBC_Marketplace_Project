@@ -34,3 +34,22 @@ def delete_item(request, item_id):
     item.delete()
     
     return redirect("marketplace_userProfile:profile")
+
+def edit_item(request, item_id):
+    item = get_object_or_404(Item, id=item_id, user=request.user)
+
+    if request.method == "POST":
+        form = CustomItemCreationForm(
+            request.POST,
+            request.FILES,
+            instance=item
+        )
+
+        if form.is_valid():
+            form.save(user=request.user)
+            return redirect("marketplace_userProfile:profile")
+
+    else:
+        form = CustomItemCreationForm(instance=item)
+
+    return render(request, "marketplace_additem.html", {"form": form, "edit_mode": True, "item": item,})
