@@ -7,7 +7,13 @@ from marketplace_additem.models import Item
 
 
 class MarketProfileView(LoginRequiredMixin, View):
+    
     login_url = '/login/'
+
+    unread_messages_count = Message.objects.filter(
+        receiver=request.user,
+        is_read=False
+    ).count()
 
     def get(self, request, *args, **kwargs):
 
@@ -23,5 +29,7 @@ class MarketProfileView(LoginRequiredMixin, View):
         items = Item.objects.filter(user=user).order_by('-created_at')
 
         context = {"inbox_messages": inbox_messages, "sent_messages": sent_messages, "items": items,}
+
+       
 
         return render(request, 'marketplace_userProfile.html', context)

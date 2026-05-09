@@ -22,13 +22,15 @@ class Message(models.Model):
         ("COM", "Commons"),
         ("ITE", "ITE Building"),
     ]
-    
+
     sender = models.ForeignKey(User, on_delete=models.CASCADE, related_name='sent_messages')
     receiver = models.ForeignKey(User, on_delete=models.CASCADE, related_name='received_messages')
     item = models.ForeignKey(Item, on_delete=models.CASCADE)
 
     message_content = models.TextField()
     message_date = models.DateTimeField(auto_now_add=True)
+    
+    is_read = models.BooleanField(default=False)
 
     # THIS IS AN OPTIONAL FIELD FOR PLACE IN UMBC TO MEET-UP (FOREIGNKEY)
     place = models.CharField(max_length=10, choices=UMBC_PLACES, null=True, blank=True)

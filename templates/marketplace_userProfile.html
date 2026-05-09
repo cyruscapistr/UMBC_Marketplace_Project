@@ -166,11 +166,8 @@ Hello Profile in Django!!!
           <strong>From:</strong> {{ message.sender.username }}
         </p>
 
-        <p class="message-preview">
-          {{ message.message_content|truncatechars:100 }}
-        </p>
-
-        <button class="read-btn" onclick="toggleMessage('{{ message.id }}')">Read More</button>
+        
+       <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
 
         <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
           <button class="reply-btn">Reply</button>
@@ -208,7 +205,8 @@ Hello Profile in Django!!!
           {{ message.message_content|truncatechars:100 }}
         </p>
 
-        <button class="read-btn" onclick="toggleMessage('{{ message.id }}')">Read More</button>
+        <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
+
 
         <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
           <button class="reply-btn">Reply</button>
@@ -270,21 +268,33 @@ Hello Profile in Django!!!
     }
   }
 
- function toggleMessage(id) {
-  const allMessages = document.querySelectorAll(".full-message");
+</script>
 
-  allMessages.forEach(msg => {
+<script>
+function toggleMessage(id, button) {
+
+  const currentMessage = document.getElementById("full-message-" + id);
+
+  // CHECK IF CURRENT MESSAGE IS OPEN
+  const isVisible = currentMessage.style.display === "block";
+
+  // HIDE ALL MESSAGES
+  document.querySelectorAll(".full-message").forEach(msg => {
     msg.style.display = "none";
   });
 
-  const current = document.getElementById("full-message-" + id);
+  // RESET ALL BUTTONS
+  document.querySelectorAll(".read-btn").forEach(btn => {
+    btn.innerText = "Read More";
+  });
 
-  if (current) {
-    current.style.display = "block";
+  // IF MESSAGE WAS CLOSED → OPEN IT
+  if (!isVisible) {
+    currentMessage.style.display = "block";
+    button.innerText = "Read Less";
   }
 }
- </script>
-
+</script>
 
 <!----------------------- SCRIP FOR POPUP MESSAGES SECTION ----------------------->
 
