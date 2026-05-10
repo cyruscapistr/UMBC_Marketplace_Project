@@ -6,9 +6,8 @@ from .forms import CustomItemCreationForm
 from .models import Item
 
 
-# -------------------------
-# ADD ITEM VIEW
-# -------------------------
+#---------------------------------- ADD ITEM VIEW -------------------------------------
+
 class MarketAddItemView(LoginRequiredMixin, View):
     template_name = "marketplace_additem.html"
 
@@ -25,12 +24,12 @@ class MarketAddItemView(LoginRequiredMixin, View):
 
         return render(request, self.template_name, {"form": form})
 
+#-------------------------------- DELETE ITEM VIEW -----------------------------------
 
-# -------------------------
-# DELETE ITEM VIEW
-# -------------------------
 def delete_item(request, item_id):
     item = get_object_or_404(Item, id=item_id, user=request.user)
     item.delete()
     
     return redirect("marketplace_userProfile:profile")
+
+

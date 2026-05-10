@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from marketplace_additem.models import Item
 from .models import BuyRequest
 from .forms import BuyRequestForm
+from django.contrib import messages
 
 
 ########## The following is the Request-To-Buy form View ##########
@@ -17,22 +18,23 @@ class MarketBuyView(LoginRequiredMixin, View):
 
         item = get_object_or_404(Item, id=item_id)
 
+        if (item.user == request.user):
+            return render(request, "marketplace_buyRequest.html", 
+                {"popup_error": "You cannot buy your own item.", "redirect_url": "/search/"
+                })
+
         form = BuyRequestForm()
 
-        return render(request,
-            "marketplace_buyRequest.html",
-            {
-                "form": form,
-                "item": item
-            }
-        )
+        return render(request, "marketplace_buyRequest.html", {"form": form, "item": item})
 
     def post(self, request, item_id):
 
         item = get_object_or_404(Item, id=item_id)
 
-        if item.user == request.user:
-            return redirect('marketplace_profile:profile')
+        if (item.user == request.user):
+            return render(request, "marketplace_buyRequest.html", 
+                {"popup_error": "You cannot buy your own item.", "redirect_url": "/search/"
+                })
 
         form = BuyRequestForm(request.POST)
 

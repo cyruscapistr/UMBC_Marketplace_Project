@@ -3,7 +3,7 @@
 {% load static %}
 <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
-Hello Profile in Django!!!
+<!------------------------------------------------------------------------------------> 
 
 <title>{% block title %}Profile | UMBC Marketplace{% endblock %}</title>
 <span>{% block span %}Profile | UMBC Marketplace{% endblock %}</span>
@@ -16,8 +16,8 @@ Hello Profile in Django!!!
 <div>
   <h1>{{ user.username }}'s Dashboard</h1>
   <p>Your hub for buying and selling campus essentials</p>
-
-  <!-- SEARCH -->
+ 
+<!--------------------------------------- SEARCH ------------------------------------->
   <div class="search-box">
     <form method="GET">
       <input type="text" name="q" placeholder="Search your items..." value="{{ request.GET.q }}">
@@ -26,7 +26,7 @@ Hello Profile in Django!!!
   </div>
 </div>
 
-<!-- CATEGORY FILTER -->
+<!---------------------------------- CATEGORY FILTER --------------------------------->
 <div class="categories">
 
   <button class="cat-btn" onclick="window.location.href='?category=books'">Books</button>
@@ -37,15 +37,15 @@ Hello Profile in Django!!!
 </div>
 </section>
 
-<!-- ADD ITEM -->
+<!--------------------------------------- ADD ITEM ----------------------------------->
 <div class="categories">
   <button class="item-btn" onclick="window.location.href='{% url 'marketplace_additem:additem' %}'">+ Add New Item</button>
 </div>
 
 
 {% load static %}
-<!------------------------ ITEMS SECTION ------------------------>
- 
+<!-------------------------------------- ITEMS SECTION ------------------------------->
+
 <div class="items-container">
 
   {% for item in items %}
@@ -97,23 +97,6 @@ Hello Profile in Django!!!
 
     </div>
 
-
-<!---------------- DELETE ITEMS POPUP MESSAGE --------------->
-    <div id="deleteModal" class="delete-modal">
-      <div class="delete-box">
-
-        <h3>⚠️ Delete Item</h3>
-        <p>Are you sure you want to delete this item?</p>
-        <p class="warning">This action cannot be undone.</p>
-
-        <div class="modal-actions">
-          <button onclick="closeDeleteModal()" class="cancel-btn">Cancel</button>
-          <button onclick="confirmDeleteAction()" class="confirm-btn">Delete</button>
-        </div>
-
-      </div>
-    </div>
-<!-------------- END DELETE ITEMS POPUP MESSAGE -------------->    
   </div>
 
   {% empty %}
@@ -124,11 +107,11 @@ Hello Profile in Django!!!
 
 </div>
 
-<!---------------------- END ITEMS SECTION ---------------------->
+<!------------------------------------ END ITEMS SECTION ----------------------------->
 
 
 
-<!----------------------- MESSAGES SECTION ----------------------->
+<!--------------------------------- MESSAGES SECTION --------------------------------->
 
 <div class="messages-wrapper">
  <!-- SIDE MENU -->
@@ -153,6 +136,9 @@ Hello Profile in Django!!!
 
   <hr class="sidebar-line">
 
+
+<!----------------------INBOX - RECEIVED MESSAGES VIEW PANEL-------------------------->
+
   <div id="inbox-box">
     <div class="message-list">
       {% for message in inbox_messages %}
@@ -168,19 +154,19 @@ Hello Profile in Django!!!
         </p>
 
         
-       <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
+        <div class="message-actions">
+          <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
 
-       <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
-          <button class="reply-btn">Reply</button>
-       </a>
+          <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
+            <button class="reply-btn">Reply</button>
+          </a>
 
      
-       <a href="{% url 'marketplace_message:delete_message' message.id %}"
-          onclick="return confirm('Delete this message?');">
-
-          <button type="button" class="delete-btn">Delete</button>
-       </a>
-
+          <form method="POST" action="{% url 'marketplace_message:delete_message' message.id %}" style="margin:0;" onsubmit="return openDeleteModal(event, this)">
+          {% csrf_token %}
+          <button type="submit" class="delete-btn">Delete</button>
+          </form>
+        </div>
 
         <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
           <p>{{ message.message_content }}</p>
@@ -196,7 +182,10 @@ Hello Profile in Django!!!
         {% endfor %}
     </div> 
   </div>  
-  
+<!--------------------END OF INBOX - RECEIVED MESSAGES VIEW PANEL--------------------->
+
+
+<!-----------------------SENTBOX - SENT MESSAGES VIEW PANEL--------------------------->
 
   <div id="sent-box" style="display:none;">
     <div class="message-list">
@@ -224,20 +213,11 @@ Hello Profile in Django!!!
             <button class="reply-btn">Reply</button>
           </a>
 
-
-          <form method="POST"
-            action="{% url 'marketplace_message:delete_message' message.id %}"
-            style="margin:0;"
-            onsubmit="return confirm('Delete this message?');">
-
+          <form method="POST" action="{% url 'marketplace_message:delete_message' message.id %}" style="margin:0;" onsubmit="return openDeleteModal(event, this)">
           {% csrf_token %}
-
             <button type="submit" class="delete-btn">Delete</button>
-
           </form>
         </div>
-
-
 
         <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
           <p>{{ message.message_content }}</p>
@@ -254,6 +234,9 @@ Hello Profile in Django!!!
     </div>
   </div>
 
+<!--------------------END OF SENTBOX - SENT MESSAGES VIEW PANEL----------------------->
+
+<!-----------------------BUYBOX - BUY REQUEST MESSAGES VIEW PANEL--------------------->
 
   <div id="buy-box" style="display:none;">
 
@@ -284,6 +267,16 @@ Hello Profile in Django!!!
         </p>
 
         <p>
+          <strong>Meeting Date:</strong>
+          {{ request.meeting_date }}
+        </p>
+
+        <p>
+          <strong>Meeting Time:</strong>
+          {{ request.meeting_time }}
+        </p>
+
+        <p>
           <strong>Status:</strong>
           {{ request.status }}
         </p>
@@ -309,7 +302,7 @@ Hello Profile in Django!!!
         </a>
 
         <a href="{% url 'marketplace_buyRequest:delete_buy_request' request.id %}" 
-                onclick="return confirm('Delete this request?');">
+          onclick="return confirm('Delete this request?');">
           <button class="delete-btn">Delete</button>
         </a>
 
@@ -324,7 +317,7 @@ Hello Profile in Django!!!
 
       {% endif %}
 
-      </div>
+    </div>
 
       {% empty %}
 
@@ -334,25 +327,47 @@ Hello Profile in Django!!!
 
     </div>
   </div>
+<!----------------END OF BUYBOX - BUY REQUEST MESSAGES VIEW PANEL--------------------->
 
 </div>
 </div>
+<!------------------------------- END MESSAGES SECTION ------------------------------->
+ 
+<!-------------------------- DELETE ITEMS POPUP MESSAGE ------------------------------>
+    <div id="deleteModal" class="delete-modal">
+      <div class="delete-box">
 
-<!----------------------- END MESSAGES SECTION ----------------------->
+        <h3>⚠️ Delete Item</h3>
+        <p>Are you sure you want to delete this item?</p>
+        <p class="warning">This action cannot be undone.</p>
 
+        <div class="modal-actions">
+          <button onclick="closeDeleteModal()" class="cancel-btn">Cancel</button>
+          <button onclick="confirmDeleteAction()" class="confirm-btn">Delete</button>
+        </div>
+
+      </div>
+    </div>
+<!-------------------------- END DELETE ITEMS POPUP MESSAGE -------------------------->    
+
+<!--------------------------------SCRIPT SECTION-------------------------------------->
+
+<!------------------------------------------------------------------------------------
+    THIS SCRIPT CODE WILL HIDE INBOX-BOX, SENT-BOX, AND BUY-BOX. WHEN USER CLICKS
+    THE BUTTON WILL SHOW THE MESSAGES FROM THE SELECTED BUTTON.
+-------------------------------------------------------------------------------------->
 <script>
   function showMessages(type, el) 
   {
     const inboxBox = document.getElementById("inbox-box");
     const sentBox = document.getElementById("sent-box");
-    const title = document.getElementById("message-title");
     const buyBox = document.getElementById("buy-box");
+    const title = document.getElementById("message-title");
 
- 
-   if (!inboxBox || !sentBox || !title) {
-      console.error("Missing inbox-box, sent-box, or title");
-      return;
-    }
+
+    inboxBox.style.display = "none";
+    sentBox.style.display = "none";
+    buyBox.style.display = "none";
 
   
     if (type === "inbox") {
@@ -368,10 +383,8 @@ Hello Profile in Django!!!
     }
 
     if (type === "buy") {
-
-        buyBox.style.display = "block";
-
-        title.innerText = "🛒 Buy Requests";
+       buyBox.style.display = "block";
+      title.innerText = "🛒 Buy Requests";
     }
 
   
@@ -387,9 +400,9 @@ Hello Profile in Django!!!
 </script>
 
 <!------------------------------------------------------------------------------------
-    THIS CODE WILL CHECK IF CURRENT MESSAGE IS OPEN, THE DOCUMENT QUERY WILL KEEP  
-    THE MESSAGE HIDE UNTIL THE 'Read More' IS PRESSED, THEN THE 'Read Less' 
-    WILL SHOW AND THE MESSAGE WILL HIDE AGAIN
+    THIS SCRIPT CODE WILL CHECK IF CURRENT MESSAGE IS OPEN, THE DOCUMENT QUERY 
+    WILL KEEP THE MESSAGE HIDE UNTIL THE 'Read More' IS PRESSED, THEN 
+    THE 'Read Less' WILL SHOW AND THE MESSAGE WILL HIDE AGAIN
 -------------------------------------------------------------------------------------->
 <script>
 function toggleMessage(id, button) {
@@ -440,7 +453,7 @@ function toggleMessage(id, button) {
 }
 </script>
 
-<!----------------------- SCRIP FOR POPUP MESSAGES SECTION ----------------------->
+<!------------------------ SCRIP FOR POPUP MESSAGES SECTION -------------------------->
 
 <script>
 let currentForm = null;
@@ -463,6 +476,8 @@ function confirmDeleteAction() {
   }
 }
 </script>
-<!-----------------------END SCRIP FOR POPUP MESSAGES SECTION -------------------->
+<!--------------------------END SCRIP FOR POPUP MESSAGES SECTION --------------------->
+
+<!---------------------------------END SCRIPT SECTION--------------------------------->
 
 {% endblock %}

@@ -32,6 +32,10 @@ class BuyRequest(models.Model):
 
     message = models.TextField(blank=True)
 
+    meeting_date = models.DateField(null=True, blank=True)
+
+    meeting_time = models.TimeField(null=True, blank=True)
+
     request_date = models.DateTimeField(auto_now_add=True)
 
     # THIS IS AN OPTIONAL FIELD FOR PLACE IN UMBC TO MEET-UP (FOREIGNKEY)

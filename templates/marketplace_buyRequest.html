@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+<!------------------------------------------------------------------------------------> 
+
 {% block content %}
 
 <div class="form-container">
@@ -22,6 +24,16 @@
         {{ form.place }}
       </div>
 
+      <div class="form-group">
+        <label>Select Meeting Date</label>
+        {{ form.meeting_date }}
+      </div>
+
+      <div class="form-group">
+        <label>Select Meeting Time</label>
+        {{ form.meeting_time }}
+      </div>
+
       <button type="submit" class="formsubmit-btn">Send Request</button>
 
     </form>
@@ -29,5 +41,48 @@
   </div>
 
 </div>
+
+<!------------------------------------------------------------------------------------ 
+    THE FOLLOWING POP-UP WINDOW IS A MESSAGE WARNING A USER THAT THEY ARE NOT 
+    ALLOWED TO BUY THEIR OWN ITEMS.
+--------------------------------------------------------------------------------------> 
+
+{% if popup_error %}
+
+<div id="ownerModal" class="delete-modal">
+  <div class="delete-box">
+
+    <h3>Purchase Not Allowed</h3>
+
+    <p>You cannot buy your own item.</p>
+
+    <p class="warning">
+      Sellers cannot send buy requests to their own listings.
+    </p>
+
+    <div class="modal-actions">
+      <button onclick="closeOwnerModal()" class="confirm-btn">
+        OK
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+window.onload = function() {
+  document.getElementById("ownerModal").style.display = "flex";
+}
+
+function closeOwnerModal() {
+
+  document.getElementById("ownerModal").style.display = "none";
+
+  window.location.href = "{% url 'marketplace_searchitem:search' %}";
+}
+</script>
+
+{% endif %}
 
 {% endblock %}

@@ -1025,8 +1025,8 @@ h2.messages-sectioncenter {
 
 /* SIDEBAR */
 .messages-sidebar {
-  width: 250px;
-  height: 250px;  
+  width: 280px;
+  height: 280px;  
   background: #fbda93;
   padding: 10px 5px;
   border-radius: 20px;
@@ -1109,3 +1109,23 @@ h2.messages-sectioncenter {
 }
 
 /****************************END MESSAGE SECTION STYLE********************************/
+
+/***************************ALERT MESSAGE SECTION STYLE *****************************/
+
+.alert {
+  padding: 12px;
+  margin: 10px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.alert.error {
+  background: #ffdddd;
+  color: #b30000;
+}
+
+.alert.success {
+  background: #ddffdd;
+  color: #006600;
+}
+/**********************END OF ALERT MESSAGE SECTION STYLE ***************************/
