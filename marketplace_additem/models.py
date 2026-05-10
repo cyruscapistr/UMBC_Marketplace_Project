@@ -32,6 +32,9 @@ class Item(models.Model):
 
     created_at = models.DateTimeField(auto_now_add=True)
 
+    is_on_hold = models.BooleanField(default=False)
+    is_sold = models.BooleanField(default=False)
+
     def __str__(self):
         return self.title
 

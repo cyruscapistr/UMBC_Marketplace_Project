@@ -47,6 +47,9 @@ urlpatterns = [
     path("messages/", include("marketplace_message.urls")),
 
 
+    path('buy-request/', include('marketplace_buyRequest.urls')),
+
+
      
 ]
 

@@ -1,6 +1,11 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
+from .models import Message
+
+from django.http import JsonResponse
+
 from marketplace_additem.models import Item
+from .models import Message
 from .forms import MessageForm
 
 
@@ -39,3 +44,24 @@ def send_message(request, item_id, action_type):
         form = MessageForm()
 
     return render(request, "marketplace_message.html", {"form": form, "item": item, "action_type": action_type})
+
+@login_required
+def mark_message_read(request, message_id):
+
+    message = Message.objects.get(id=message_id, receiver=request.user)
+
+    message.is_read = True
+    message.save()
+
+    return JsonResponse({"success": True})
+
+
+@login_required
+def delete_message(request, message_id):
+
+    message = get_object_or_404(Message, id=message_id, sender=request.user
+    )
+
+    message.delete()
+
+    return redirect('marketplace_profile:profile')

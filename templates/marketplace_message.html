@@ -6,13 +6,7 @@
 
   <div class="form-box">
 
-    <h2>
-      {% if action_type == "buy" %}
-        Request to Buy
-      {% else %}
-        Send Message
-      {% endif %}
-    </h2>
+    <h2>Send Message</h2>
 
     <h3>{{ item.title }}</h3>
 
@@ -29,9 +23,7 @@
       </div>
       {% endif %}
 
-      <button type="submit" class="formsubmit-btn">
-        Send
-      </button>
+      <button type="submit" class="formsubmit-btn">Send</button>
 
     </form>
 

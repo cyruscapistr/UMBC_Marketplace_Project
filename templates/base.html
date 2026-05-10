@@ -44,9 +44,9 @@
     <a href="{% url 'marketplace_userProfile:profile' %}" class="message-notification">New Message
 
       {% if unread_messages_count > 0 %}
-        <span class="message-badge">
-          {{ unread_messages_count }}
-        </span>
+
+        <span id="new-message-count" class="message-badge">{{ unread_messages_count }}</span>
+
       {% endif %}
 
     </a>

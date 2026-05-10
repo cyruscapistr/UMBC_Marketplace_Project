@@ -143,6 +143,7 @@ Hello Profile in Django!!!
     <div class="sidebar-nav">
       <button class="msg-tab active" onclick="showMessages('inbox', this)">📥 Inbox</button>
       <button class="msg-tab" onclick="showMessages('sent', this)">📤 Sent</button>
+      <button class="msg-tab" onclick="showMessages('buy', this)">🛒 Buy Requests</button>
     </div>
  </div>
 
@@ -169,9 +170,17 @@ Hello Profile in Django!!!
         
        <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
 
-        <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
+       <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
           <button class="reply-btn">Reply</button>
-        </a>
+       </a>
+
+     
+       <a href="{% url 'marketplace_message:delete_message' message.id %}"
+          onsubmit="return confirm('Delete this message?')">
+          {% csrf_token %}
+          <button  class="delete-btn" type="submit" class="delete-btn">Delete</button>
+       </a>
+
 
         <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
           <p>{{ message.message_content }}</p>
@@ -212,6 +221,14 @@ Hello Profile in Django!!!
           <button class="reply-btn">Reply</button>
         </a>
 
+
+        <a href="{% url 'marketplace_message:delete_message' message.id %}"
+          onsubmit="return confirm('Delete this message?')">
+          {% csrf_token %}
+          <button  class="delete-btn" type="submit" class="delete-btn">Delete</button>
+        </a>
+
+
         <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
           <p>{{ message.message_content }}</p>
 
@@ -227,6 +244,87 @@ Hello Profile in Django!!!
     </div>
   </div>
 
+
+  <div id="buy-box" style="display:none;">
+
+    <div class="message-list">
+
+      {% for request in buy_requests %}
+
+      <div class="message-item">
+
+        <div class="message-header">
+
+        <h4>{{ request.item.title }}</h4>
+
+        <span class="message-date">
+          {{ request.request_date }}
+        </span>
+
+        </div>
+
+        <p>
+          <strong>Buyer:</strong>
+          {{ request.buyer.username }}
+        </p>
+
+        <p>
+          <strong>Meeting Place:</strong>
+          {{ request.get_place_display }}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          {{ request.status }}
+        </p>
+
+        <button class="read-btn" onclick="toggleMessage('buy-{{ request.id }}', this)">Read More</button>
+        
+
+        <div id="full-message-buy-{{ request.id }}" class="full-message" style="display:none;">
+
+          <p>{{ request.message }}</p>
+
+        </div>
+
+
+      {% if request.status == "PENDING" %}
+
+        <a href="{% url 'marketplace_buyRequest:accept_request' request.id %}">
+          <button class="reply-btn">Accept</button>
+        </a>
+
+        <a href="{% url 'marketplace_buyRequest:decline_request' request.id %}">
+          <button class="delete-btn">Decline</button>
+        </a>
+
+        <a href="{% url 'marketplace_buyRequest:delete_buy_request' request.id %}" 
+                onclick="return confirm('Delete this request?');">
+          <button class="delete-btn">Delete</button>
+        </a>
+
+      {% endif %}
+
+
+      {% if request.status == "ACCEPTED" %}
+
+        <a href="{% url 'marketplace_buyRequest:complete_sale' request.id %}">
+          <button class="buy-btn">Complete Sale</button>
+        </a>
+
+      {% endif %}
+
+      </div>
+
+      {% empty %}
+
+        <p style="text-align:center;">No buy requests yet.</p>
+
+      {% endfor %}
+
+    </div>
+  </div>
+
 </div>
 </div>
 
@@ -238,6 +336,7 @@ Hello Profile in Django!!!
     const inboxBox = document.getElementById("inbox-box");
     const sentBox = document.getElementById("sent-box");
     const title = document.getElementById("message-title");
+    const buyBox = document.getElementById("buy-box");
 
  
    if (!inboxBox || !sentBox || !title) {
@@ -258,6 +357,13 @@ Hello Profile in Django!!!
       title.innerText = "📤 Sent Messages";
     }
 
+    if (type === "buy") {
+
+        buyBox.style.display = "block";
+
+        title.innerText = "🛒 Buy Requests";
+    }
+
   
     document.querySelectorAll(".msg-tab").forEach(btn => {
       btn.classList.remove("active");
@@ -270,6 +376,11 @@ Hello Profile in Django!!!
 
 </script>
 
+<!------------------------------------------------------------------------------------
+    THIS CODE WILL CHECK IF CURRENT MESSAGE IS OPEN, THE DOCUMENT QUERY WILL KEEP  
+    THE MESSAGE HIDE UNTIL THE 'Read More' IS PRESSED, THEN THE 'Read Less' 
+    WILL SHOW AND THE MESSAGE WILL HIDE AGAIN
+-------------------------------------------------------------------------------------->
 <script>
 function toggleMessage(id, button) {
 
@@ -292,6 +403,29 @@ function toggleMessage(id, button) {
   if (!isVisible) {
     currentMessage.style.display = "block";
     button.innerText = "Read Less";
+
+    fetch(`/messages/read/${id}/`)
+      .then(response => response.json())
+      .then(data =>{
+
+        const badge = document.getElementById("new-message-count");
+
+        if (badge) {
+
+          let currentCount = parseInt(badge.innerText);
+
+          if (currentCount > 0) {
+            currentCount -= 1;
+
+            badge.innerText = currentCount;
+
+             if (currentCount === 0) {
+              badge.style.display = "none";
+            }
+          }
+        }
+      });
+
   }
 }
 </script>

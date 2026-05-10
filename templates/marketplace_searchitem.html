@@ -109,7 +109,7 @@
       {% if request.user.is_authenticated %}
 
         <!--------- REQUEST TO BUY AN ITEM---------->
-        <a href="{% url 'marketplace_message:send' item.id 'buy' %}?next=home">
+        <a href="{% url 'marketplace_buyRequest:request_buy' item.id %}">
 
           <button type="button" class="buy-btn">Request to Buy</button>
         </a>

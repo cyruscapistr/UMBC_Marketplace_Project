@@ -4,16 +4,14 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 
 from marketplace_message.models import Message
 from marketplace_additem.models import Item
+from marketplace_buyRequest.models import BuyRequest
 
 
 class MarketProfileView(LoginRequiredMixin, View):
     
     login_url = '/login/'
 
-    unread_messages_count = Message.objects.filter(
-        receiver=request.user,
-        is_read=False
-    ).count()
+    
 
     def get(self, request, *args, **kwargs):
 
@@ -28,8 +26,19 @@ class MarketProfileView(LoginRequiredMixin, View):
 
         items = Item.objects.filter(user=user).order_by('-created_at')
 
-        context = {"inbox_messages": inbox_messages, "sent_messages": sent_messages, "items": items,}
+        unread_messages_count = Message.objects.filter(receiver=user, is_read=False).count()
 
-       
+        buy_requests = BuyRequest.objects.filter(seller=request.user).order_by('-request_date')
 
+        context = {
+            "inbox_messages": inbox_messages, 
+            "sent_messages": sent_messages, 
+            "items": items,
+            "unread_messages_count": unread_messages_count,
+            "buy_requests": buy_requests,
+        }
+
+        
+
+        
         return render(request, 'marketplace_userProfile.html', context)
