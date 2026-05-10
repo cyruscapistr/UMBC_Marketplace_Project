@@ -972,6 +972,18 @@ h2.messages-sectioncenter {
   color: #555;
 }
 
+
+.message-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.message-actions form {
+    margin: 0;
+}
+
 .read-btn, .reply-btn, .delete-btn {
   margin-top: 0px;
   background: #555;

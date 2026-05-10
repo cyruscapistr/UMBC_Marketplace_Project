@@ -176,9 +176,9 @@ Hello Profile in Django!!!
 
      
        <a href="{% url 'marketplace_message:delete_message' message.id %}"
-          onsubmit="return confirm('Delete this message?')">
-          {% csrf_token %}
-          <button  class="delete-btn" type="submit" class="delete-btn">Delete</button>
+          onclick="return confirm('Delete this message?');">
+
+          <button type="button" class="delete-btn">Delete</button>
        </a>
 
 
@@ -214,19 +214,29 @@ Hello Profile in Django!!!
           {{ message.message_content|truncatechars:100 }}
         </p>
 
-        <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
+
+        <div class="message-actions">
+
+          <button class="read-btn" onclick="toggleMessage('{{ message.id }}', this)">Read More</button>
 
 
-        <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
-          <button class="reply-btn">Reply</button>
-        </a>
+          <a href="{% url 'marketplace_message:send' message.item.id 'message' %}?reply_to={{ message.sender.id }}&next=marketplace_profile:profile">
+            <button class="reply-btn">Reply</button>
+          </a>
 
 
-        <a href="{% url 'marketplace_message:delete_message' message.id %}"
-          onsubmit="return confirm('Delete this message?')">
+          <form method="POST"
+            action="{% url 'marketplace_message:delete_message' message.id %}"
+            style="margin:0;"
+            onsubmit="return confirm('Delete this message?');">
+
           {% csrf_token %}
-          <button  class="delete-btn" type="submit" class="delete-btn">Delete</button>
-        </a>
+
+            <button type="submit" class="delete-btn">Delete</button>
+
+          </form>
+        </div>
+
 
 
         <div id="full-message-{{ message.id }}" class="full-message" style="display:none;">
@@ -279,7 +289,7 @@ Hello Profile in Django!!!
         </p>
 
         <button class="read-btn" onclick="toggleMessage('buy-{{ request.id }}', this)">Read More</button>
-        
+
 
         <div id="full-message-buy-{{ request.id }}" class="full-message" style="display:none;">
 
