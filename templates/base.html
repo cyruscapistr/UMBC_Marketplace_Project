@@ -40,6 +40,24 @@
       <button type="submit" class="login-btn">Log Out</button>
     </form>
 
+    <div class="dropdown">
+
+      <button class="dropdown-btn">
+        Account Settings ▼
+      </button>
+
+      <div class="dropdown-content">
+
+        <a href="{% url 'marketplace_accountUpdate:update_account' %}">Update Account</a>
+
+        <a href="{% url 'marketplace_accountUpdate:change_password' %}">Change Password</a>
+
+        <a href="{% url 'marketplace_accountUpdate:delete_account' %}">Delete Account</a>
+
+      </div>
+
+    </div>
+
 
     <a href="{% url 'marketplace_userProfile:profile' %}" class="message-notification">New Message
 

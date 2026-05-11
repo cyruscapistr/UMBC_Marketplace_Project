@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Update Account | UMBC Marketplace
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+<div class="form-container">
+  <div class="form-box">
+
+    <h2>Update Account</h2>
+
+    <form method="POST">
+
+      {% csrf_token %}
+
+      {% for field in form %}
+
+        <div class="form-group">
+
+          {{ field }}
+
+          <div class="error-message">
+            {{ field.errors }}
+          </div>
+
+        </div>
+
+      {% endfor %}
+
+      <button type="submit" class="formsubmit-btn">
+        Save Changes
+      </button>
+
+    </form>
+
+  </div>
+</div>
+
+</section>
+
+{% endblock %}

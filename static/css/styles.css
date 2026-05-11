@@ -451,6 +451,7 @@ body {
 
   display: flex;
   flex-direction: column;
+  position: relative;
 }
 
 /* HOVER */
@@ -538,6 +539,31 @@ body {
   border: none;
   cursor: pointer;
   transition: 0.2s ease;
+}
+
+/* SOLD LABEL */
+.sold-badge {
+    position: absolute;
+
+    top: 20px;
+    left: -35px;
+
+    background: red;
+    color: white;
+
+    padding: 12px 50px;
+
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    transform: rotate(-35deg);
+
+    z-index: 100;
+
+    text-align: center;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
 }
 
 /* EDIT */
@@ -1129,3 +1155,50 @@ h2.messages-sectioncenter {
   color: #006600;
 }
 /**********************END OF ALERT MESSAGE SECTION STYLE ***************************/
+
+/********************* USER PROFILE UPDATE DROPDOWN MENU ***************************/
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-btn {
+    background-color: #333;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 180px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 1;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    color: black;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+
+.dropdown:hover .dropdown-btn {
+    background-color: #555;
+}
+/************************END USER PROFILE UPDATE DROPDOWN MENU**********************/

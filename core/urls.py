@@ -50,7 +50,8 @@ urlpatterns = [
     path('buy-request/', include('marketplace_buyRequest.urls')),
 
 
-     
+    path("account-update/", include("marketplace_accountUpdate.urls")),
+         
 ]
 
 if settings.DEBUG:

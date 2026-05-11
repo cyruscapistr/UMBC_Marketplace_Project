@@ -11,7 +11,7 @@
 
 {% block content %}
 
-<!-- HEADER -->
+<!--------------------------------------- HEADER ------------------------------------->
  <section class="hero">
 <div>
   <h1>{{ user.username }}'s Dashboard</h1>
@@ -50,6 +50,10 @@
 
   {% for item in items %}
   <div class="item-card">
+
+    {% if item.is_sold %}
+      <div class="sold-badge">SOLD</div>
+    {% endif %}
 
     {% if item.image %}
       <img src="{{ item.image.url }}" alt="{{ item.title }}">
@@ -315,6 +319,16 @@
           <button class="buy-btn">Complete Sale</button>
         </a>
 
+      {% endif %}
+
+      {% if request.status == "COMPLETED" %}
+
+        <div class="message-actions">
+        <form method="POST" action="{% url 'marketplace_buyRequest:delete_buy_request' request.id %}" style="margin:0;" onsubmit="return openDeleteModal(event, this)">
+        {% csrf_token %}
+          <button type="submit" class="delete-btn">Delete</button>
+        </form>
+        </div>
       {% endif %}
 
     </div>

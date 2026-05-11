@@ -2,11 +2,12 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import View
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseForbidden
 
 from marketplace_additem.models import Item
 from .models import BuyRequest
 from .forms import BuyRequestForm
-from django.contrib import messages
+
 
 
 ########## The following is the Request-To-Buy form View ##########
@@ -117,18 +118,26 @@ def complete_sale(request, request_id):
     buy_request.save()
 
     # DELETE ITEM AFTER SALE
-    buy_request.item.delete()
+    #buy_request.item.delete()  ######CHECK --THIS LINE IS DELETING EVERYTHING FROM THE ITEM AFTER COMPLETE BUTTON IS PRESSED...
 
+    item = buy_request.item
+    item.is_sold = True
+    item.is_on_hold = False
+
+    item.save()
+    
     return redirect("marketplace_profile:profile")
 
 
 @login_required
 def delete_buy_request(request, request_id):
+
     buy_request = get_object_or_404(BuyRequest, id=request_id)
 
   
-    if request.user != buy_request.buyer and request.user != buy_request.seller:
+    if request.user not in [buy_request.buyer, buy_request.seller]:
         return HttpResponseForbidden("You are not allowed to delete this request")
 
     buy_request.delete()
+
     return redirect("marketplace_profile:profile")
