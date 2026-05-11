@@ -65,6 +65,7 @@ INSTALLED_APPS = [
     'marketplace_message',
     'marketplace_buyRequest',
     'marketplace_accountUpdate',
+    'marketplace_itemDirectory',
     
     
 ]

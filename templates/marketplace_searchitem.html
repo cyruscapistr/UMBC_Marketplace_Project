@@ -67,7 +67,7 @@
 <section class="items-container {% if not request.user.is_authenticated %}guest-view{% endif %}">
 
 {% for item in items %}
-  <div class="item-card">
+  <div class="item-card" {% if not request.user.is_authenticated %} onclick ="window.location.href = '{% url  'marketplace_login:login' %}'" {% endif %}>
 
     {% if item.is_sold %}
       <div class="sold-badge">SOLD</div>

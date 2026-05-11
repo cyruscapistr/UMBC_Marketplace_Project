@@ -586,6 +586,111 @@ body {
   background: #8f1233;
 }
 
+/* USER's ITEM DATABASE */
+.center-box-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.center-box {
+  width: 70%;
+  height: 200px;
+
+  background: white;         /* THIS makes it visible */
+  border-radius: 12px;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.profile-item-row {
+  display: grid;
+  grid-template-columns: 140px 1fr 120px;
+  gap: 20px;
+  align-items: center;
+
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+}
+
+.profile-item-image img {
+  width: 140px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.profile-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profile-item-top h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.profile-item-price {
+  font-weight: bold;
+  color: white;
+  background: #b31942;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.profile-item-author,
+.profile-item-category,
+.profile-item-description {
+  margin: 6px 0;
+}
+
+.profile-item-category {
+  color: #777;
+  font-weight: bold;
+}
+
+.profile-item-description {
+  color: #444;
+  font-size: 14px;
+}
+
+.profile-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-edit-btn,
+.profile-delete-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.profile-edit-btn {
+  background: #555;
+}
+
+.profile-delete-btn {
+  background: #b31942;
+}
+.profile-items-container {
+  width: 70%;
+  margin: 40px auto;
+  display: flex;
+  flex-direction: column;   /* THIS forces vertical stacking */
+  gap: 20px;
+}
 
 /********************************END ITEM CONTEINER***************************************/
 
