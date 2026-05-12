@@ -207,9 +207,9 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 #### MEDIA_ROOT = BASE_DIR / 'media'
 
 CLOUDINARY_STORAGE = {
-    "IMG_CLOUD_NAME": os.envi.get('CLOUD_NAME'),
-    "IMG_API_KEY": "API_KEY",
-    "IMG_API_SECRET": "API_SECRET",
+    "IMG_CLOUD_NAME": os.environ.get('CLOUD_NAME'),
+    "IMG_API_KEY": os.environ.get("API_KEY"),
+    "IMG_API_SECRET": os.environ.get("API_SECRET"),
 }
 
 DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
