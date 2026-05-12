@@ -14,6 +14,10 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 from pathlib import Path
 import os    
 
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
+
 # pyright: reportMissingImports=false
 import environ
 
@@ -207,9 +211,9 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 #### MEDIA_ROOT = BASE_DIR / 'media'
 
 CLOUDINARY_STORAGE = {
-    "IMG_CLOUD_NAME": os.environ.get('CLOUD_NAME'),
-    "IMG_API_KEY": os.environ.get("API_KEY"),
-    "IMG_API_SECRET": os.environ.get("API_SECRET"),
+    "CLOUD_NAME": os.environ.get('CLOUD_NAME'),
+    "API_KEY": os.environ.get('API_KEY'),
+    "API_SECRET": os.environ.get('API_SECRET'),
 }
 
 DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
