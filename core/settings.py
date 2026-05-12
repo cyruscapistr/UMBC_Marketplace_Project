@@ -53,6 +53,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "cloudinary",
+    "cloudinary_storage",
 
 # My Application Definition
 
@@ -161,6 +163,7 @@ DATABASES = {
 DATABASE_ROUTERS = [ "core.db_router.IndexDBRouter" ]
 
 
+
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
 # This section is to validate the passwords. We are not doing anything with this. 
@@ -200,8 +203,17 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+#### MEDIA_URL = '/media/'
+#### MEDIA_ROOT = BASE_DIR / 'media'
+
+CLOUDINARY_STORAGE = {
+    "IMG_CLOUD_NAME": os.envi.get('CLOUD_NAME'),
+    "IMG_API_KEY": "API_KEY",
+    "IMG_API_SECRET": "API_SECRET",
+}
+
+DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
+
 
 if not DEBUG:
     # Tell Django to copy static assets into a path called `staticfiles` (this is specific to Render)
