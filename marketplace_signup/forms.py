@@ -1,3 +1,16 @@
+#--------------------------------------------------------------------
+#  UMBC MARKETPLACE PROJECT
+#  Iris Melca Román Llanos
+#  Cyrus Capistrano
+#  Malek Hammad
+#  Group #2 – Sapphire Group
+#
+#  Software Engineering, University of Maryland, Baltimore County
+#  SENG 645 Advanced Software Engineering
+#  Dr. Mohammad Samarah, Instructor
+#  SPRING SEMESTER 2026
+#----------------------------------------------------------------------
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
